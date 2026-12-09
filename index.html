@@ -32,7 +32,7 @@
   "offers": {"@type":"Offer","price":"0","priceCurrency":"JPY"},
   "inLanguage": "ja",
   "datePublished": "2026-09-06",
-  "dateModified": "2026-11-30",
+  "dateModified": "2026-12-09",
   "author": {"@type":"Organization","name":"web忍者の砦"},
   "publisher": {"@type":"Organization","name":"web忍者の砦","url":"https://kkpwebninja.com/"}
 }
@@ -287,6 +287,44 @@ main>.card:not(:first-child){border:0!important;box-shadow:none!important;backgr
 main>.card:first-child{margin-top:14px}
 .empty{padding:8px 0!important;text-align:left!important}
 </style>
+<style id="kuji-stage">
+/* 2026-12-09 引く画面の演出: 抽選箱を振る→紙のくじが出て開く→紙吹雪。色は生成り・オレンジ・朱（暗くしない） */
+.kstage{position:relative;height:200px;margin:8px auto 6px;max-width:340px}
+.kbox{position:absolute;left:50%;bottom:6px;width:168px;height:132px;margin-left:-84px;transform-origin:50% 90%;transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .3s}
+.kbox-face{position:absolute;inset:0;border:var(--k-bw) solid var(--k-sumi);border-radius:10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 40%),var(--k-orange);box-shadow:var(--k-sh-l);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.kbox-face::before{content:"";position:absolute;inset:7px;border:2px solid rgba(255,255,255,.55);border-radius:6px}
+.kbox-face b{font-family:var(--k-brush);font-weight:400;font-size:44px;line-height:1;letter-spacing:.08em;text-shadow:2px 2px 0 var(--k-shu)}
+.kbox-face small{margin-top:8px;font-size:14px;font-weight:800;background:#fff;color:var(--k-shu);border-radius:99px;padding:1px 12px;min-height:1.6em}
+.kbox-face small:empty{visibility:hidden}
+.kbox-hole{position:absolute;z-index:2;left:50%;top:-12px;width:88px;height:24px;margin-left:-44px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 60%,#3a2a1e 55%,#5b4436 70%);border:var(--k-bw-s) solid var(--k-sumi)}
+.kbox.shake{animation:kShake .13s ease-in-out infinite alternate}
+@keyframes kShake{from{transform:rotate(-6deg) translateY(-2px)}to{transform:rotate(6deg) translateY(1px)}}
+.kslip{position:absolute;left:50%;top:6px;width:230px;max-width:90%;transform:translate(-50%,40px) scale(.2,.05);opacity:0;
+  background:#fffdf7 url(/kit/img/d4-washi.webp) 0 0/280px auto;border:var(--k-bw) solid var(--k-sumi);border-radius:6px;box-shadow:var(--k-sh-l);
+  padding:14px 10px 12px;text-align:center;pointer-events:none}
+.kslip::before{content:"";position:absolute;left:10px;right:10px;top:7px;height:4px;border-top:2px solid var(--k-shu);border-bottom:1px solid var(--k-shu);opacity:.7}
+.kslip-fold{position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;background:linear-gradient(135deg,transparent 50%,#F3D9B1 50%);border-left:2px solid var(--k-sumi);border-top:2px solid var(--k-sumi);border-radius:0 0 6px 0}
+.kslip .hit{margin:4px 0 0;min-height:110px;font-size:84px;line-height:1.1;font-family:var(--k-bold);font-weight:400;color:var(--k-shu);text-shadow:3px 3px 0 rgba(240,138,60,.25)}
+.kslip .hit.small{font-size:48px}
+.kstage.open .kbox{transform:translateY(40px) scale(.55);opacity:0}
+.kstage.open .kslip{opacity:1;transform:translate(-50%,0) scale(1)}
+.kstage.pop .kslip{animation:kSlip .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes kSlip{0%{opacity:1;transform:translate(-50%,70px) scale(.25,.06) rotate(-8deg)}
+  45%{transform:translate(-50%,-14px) scale(.9,.12) rotate(3deg)}
+  75%{transform:translate(-50%,0) scale(1.06,1.06) rotate(-1deg)}
+  100%{opacity:1;transform:translate(-50%,0) scale(1) rotate(0)}}
+.kstage.pop .hit{animation:kNum .5s .4s both}
+@keyframes kNum{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.kconf{position:absolute;left:50%;top:40%;width:0;height:0;pointer-events:none;z-index:3}
+.kconf i{position:absolute;left:0;top:0;width:8px;height:12px;border-radius:2px}
+.draw .who{font-size:16px;color:var(--k-sumi)}
+.ksnd{display:block;margin:6px auto 0;min-height:44px;padding:0 14px;border:0;background:none;color:var(--k-text-2);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ksnd[aria-pressed=false]{opacity:.7}
+@media (prefers-reduced-motion:reduce){.kbox.shake,.kstage.pop .kslip,.kstage.pop .hit{animation:none}.kbox,.kslip{transition:none}}
+</style>
 </head>
 <body class="k-page">
 <header>
@@ -298,7 +336,14 @@ main>.card:first-child{margin-top:14px}
   <section class="card">
     <div class="draw">
       <div class="who" id="who">「引く」で始まります（設定は下）</div>
-      <div class="hit blank" id="hit">－</div>
+      <div class="kstage" id="kstage">
+        <div class="kbox" id="kbox" aria-hidden="true">
+          <span class="kbox-hole"></span>
+          <span class="kbox-face"><b>くじ</b><small id="kleft"></small></span>
+        </div>
+        <div class="kslip"><span class="kslip-fold" aria-hidden="true"></span><div class="hit blank" id="hit">－</div></div>
+        <div class="kconf" id="kconf" aria-hidden="true"></div>
+      </div>
       <div class="k-bar kuji-bar"><i id="prog" style="width:0"></i></div>
       <button class="k-btn k-btn-main d4-wide" id="btnDraw" type="button">引く</button>
       <div class="row" style="margin-top:8px">
@@ -306,6 +351,7 @@ main>.card:first-child{margin-top:14px}
         <button class="k-btn k-btn-sub" id="btnReset" type="button" disabled>最初から</button>
       </div>
       <p class="note" id="msg"></p>
+      <button class="ksnd" id="ksnd" type="button" aria-pressed="true">音あり</button>
     </div>
   </section>
 
@@ -443,7 +489,7 @@ main>.card:first-child{margin-top:14px}
 
 <!-- WEBNINJA_UNIFIED_FOOTER -->
 <footer style="text-align:center;padding:2rem 1rem 2.5rem;font-size:.875rem;color:#5f6b7a;line-height:2;border-top:1px solid #f0e6d2;margin-top:2.5rem;background:#fffcf7;">
-  <div class="kkp-upd" style="font-size:.75rem;color:#6f6556">最終更新：<time datetime="2026-11-30">2026年11月30日</time></div>
+  <div class="kkp-upd" style="font-size:.75rem;color:#6f6556">最終更新：<time datetime="2026-12-09">2026年12月9日</time></div>
   <div style="font-weight:800;color:#6e5530;font-size:.875rem;margin-bottom:0.4rem;">web忍者の砦</div>
   <div class="kkp-anshin">会員登録なし・メールやパスワードの入力欄なし｜<a href="https://privacypolicy.kkpwebninja.com/#nyuryoku" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;display:inline-block;padding:10px 2px;">入力した内容の扱い</a></div>
   <div>
@@ -517,13 +563,47 @@ function whoNext(){
   const i = st.done.length;
   return st.names.length ? st.names[i] : (i + 1) + '人目';
 }
+/* 2026-12-09 演出: 箱を振る（カラカラ）→紙のくじが出て開く→紙吹雪。動きを減らす設定なら待たずに出す */
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sndOn = true; try { sndOn = localStorage.getItem('kujiSnd') !== '0'; } catch (e) {}
+function sfx(k, o){ if (sndOn && window.KKit && KKit.sfx) KKit.sfx(k, o); }
+function paintSnd(){ $('ksnd').textContent = sndOn ? '音あり' : '音なし'; $('ksnd').setAttribute('aria-pressed', sndOn); }
+$('ksnd').onclick = () => { sndOn = !sndOn; try { localStorage.setItem('kujiSnd', sndOn ? '1' : '0'); } catch (e) {} paintSnd(); if (sndOn) sfx('tap'); };
+paintSnd();
+function burst(n){
+  const box = $('kconf'); if (REDUCE || !box.animate) return;
+  const cols = ['#F08A3C', '#E06A20', '#FBEFDC', '#C8432B', '#F7C873', '#8DBF6A'];
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('i');
+    p.style.background = cols[i % cols.length];
+    box.appendChild(p);
+    const a = Math.random() * Math.PI * 2, r = 70 + Math.random() * 110;
+    const x = Math.cos(a) * r, y = Math.sin(a) * r * .7 - 40;
+    p.animate([
+      { transform: 'translate(0,0) rotate(0) scale(.6)', opacity: 1 },
+      { transform: `translate(${x}px,${y}px) rotate(${Math.random() * 360}deg) scale(1)`, opacity: 1, offset: .55 },
+      { transform: `translate(${x * 1.15}px,${y + 120}px) rotate(${Math.random() * 720}deg) scale(.9)`, opacity: 0 }
+    ], { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => p.remove();
+  }
+}
+let busy = false;
 function drawOne(){
-  if (!st || !st.pool.length || shown) return;
+  if (!st || !st.pool.length || shown || busy) return;
   st.done.push({ w: whoNext(), v: st.pool.pop() });
-  shown = true;
   store(KEY, st);
-  render();
-  if (window.KKit) { $('hit').classList.add('k-reveal-fuda'); KKit.reveal($('hit')); }
+  const open = () => {
+    busy = false; shown = true; drawnAt = Date.now();
+    render();
+    const sg = $('kstage'); sg.classList.remove('pop'); void sg.offsetWidth; sg.classList.add('pop');
+    sfx('reveal'); burst(36);
+  };
+  if (REDUCE) { open(); return; }
+  busy = true;
+  $('btnDraw').disabled = true;
+  $('who').textContent = st.done[st.done.length - 1].w + '　引いています…';
+  const box = $('kbox'); box.classList.add('shake');
+  let k = 0; const t = setInterval(() => { sfx('tick'); if (++k >= 7) clearInterval(t); }, 115);
+  setTimeout(() => { box.classList.remove('shake'); open(); }, 900);
 }
 function setButtons(){
   const left = st.pool.length;
@@ -537,6 +617,7 @@ function setButtons(){
   $('count').textContent = '（' + st.done.length + ' / ' + total() + '人）';
 }
 function idle(msg){
+  $('kstage').classList.remove('open', 'pop'); $('kleft').textContent = '';
   $('who').textContent = IDLE_HINT;
   $('hit').textContent = '－'; $('hit').className = 'hit blank';
   $('prog').style.width = '0';
@@ -598,9 +679,12 @@ function render(msg){
   }
   const d = st.done.length, left = st.pool.length;
   const hit = $('hit');
+  $('kstage').classList.toggle('open', shown);
+  if (!shown) $('kstage').classList.remove('pop');
+  $('kleft').textContent = left ? 'のこり ' + left + ' 枚' : 'からっぽ';
   if (shown) {
     $('who').textContent = st.done[d - 1].w + ' の数字';
-    hit.textContent = String(st.done[d - 1].v); hit.className = 'hit';
+    hit.textContent = String(st.done[d - 1].v); hit.className = 'hit' + (String(st.done[d - 1].v).length > 3 ? ' small' : '');
   } else {
     $('who').textContent = left ? (whoNext() + '　どうぞ') : '全員引き終わりました';
     hit.textContent = '－'; hit.className = 'hit blank';
