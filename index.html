@@ -32,7 +32,7 @@
   "offers": {"@type":"Offer","price":"0","priceCurrency":"JPY"},
   "inLanguage": "ja",
   "datePublished": "2026-09-06",
-  "dateModified": "2026-12-09",
+  "dateModified": "2026-12-10",
   "author": {"@type":"Organization","name":"web忍者の砦"},
   "publisher": {"@type":"Organization","name":"web忍者の砦","url":"https://kkpwebninja.com/"}
 }
@@ -287,6 +287,14 @@ main>.card:not(:first-child){border:0!important;box-shadow:none!important;backgr
 main>.card:first-child{margin-top:14px}
 .empty{padding:8px 0!important;text-align:left!important}
 </style>
+<style id="kuji-who">
+/* 2026-12-10 「誰が引きますか？」引く前にその場で名前を入れる（入れなければ「n人目」） */
+.kwho{display:flex;flex-direction:column;gap:4px;margin:10px 0 8px;text-align:left}
+.kwho label{font-weight:700;font-size:15px;color:var(--ink,#3b2a14)}
+.kwho input{width:100%;min-height:48px;font-size:18px;padding:8px 12px;border:2px solid #E8D5B5;border-radius:12px;background:#fff;box-sizing:border-box}
+.kwho input:focus{outline:none;border-color:#F08A3C}
+.kwho.hide{display:none}
+</style>
 <style id="kuji-stage">
 /* 2026-12-09 引く画面の演出: 抽選箱を振る→紙のくじが出て開く→紙吹雪。色は生成り・オレンジ・朱（暗くしない） */
 .kstage{position:relative;height:200px;margin:8px auto 6px;max-width:340px}
@@ -345,6 +353,10 @@ main>.card:first-child{margin-top:14px}
         <div class="kconf" id="kconf" aria-hidden="true"></div>
       </div>
       <div class="k-bar kuji-bar"><i id="prog" style="width:0"></i></div>
+      <div class="kwho" id="kwhoWrap">
+        <label for="kwho">誰が引きますか？</label>
+        <input id="kwho" type="text" maxlength="20" autocomplete="off" enterkeyhint="go" placeholder="名前（入れなくてもOK）">
+      </div>
       <button class="k-btn k-btn-main d4-wide" id="btnDraw" type="button">引く</button>
       <div class="row" style="margin-top:8px">
         <button class="k-btn k-btn-sub" id="btnNext" type="button" disabled>次の人へ</button>
@@ -489,7 +501,7 @@ main>.card:first-child{margin-top:14px}
 
 <!-- WEBNINJA_UNIFIED_FOOTER -->
 <footer style="text-align:center;padding:2rem 1rem 2.5rem;font-size:.875rem;color:#5f6b7a;line-height:2;border-top:1px solid #f0e6d2;margin-top:2.5rem;background:#fffcf7;">
-  <div class="kkp-upd" style="font-size:.75rem;color:#6f6556">最終更新：<time datetime="2026-12-09">2026年12月9日</time></div>
+  <div class="kkp-upd" style="font-size:.75rem;color:#6f6556">最終更新：<time datetime="2026-12-10">2026年12月10日</time></div>
   <div style="font-weight:800;color:#6e5530;font-size:.875rem;margin-bottom:0.4rem;">web忍者の砦</div>
   <div class="kkp-anshin">会員登録なし・メールやパスワードの入力欄なし｜<a href="https://privacypolicy.kkpwebninja.com/#nyuryoku" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;display:inline-block;padding:10px 2px;">入力した内容の扱い</a></div>
   <div>
@@ -589,7 +601,8 @@ function burst(n){
 let busy = false;
 function drawOne(){
   if (!st || !st.pool.length || shown || busy) return;
-  st.done.push({ w: whoNext(), v: st.pool.pop() });
+  const typed = $('kwho').value.trim();
+  st.done.push({ w: (!st.names.length && typed) ? typed : whoNext(), v: st.pool.pop() });
   store(KEY, st);
   const open = () => {
     busy = false; shown = true; drawnAt = Date.now();
@@ -619,6 +632,7 @@ function setButtons(){
 function idle(msg){
   $('kstage').classList.remove('open', 'pop'); $('kleft').textContent = '';
   $('who').textContent = IDLE_HINT;
+  $('kwhoWrap').classList.toggle('hide', $('useNames').checked);
   $('hit').textContent = '－'; $('hit').className = 'hit blank';
   $('prog').style.width = '0';
   $('btnNext').disabled = $('btnReset').disabled = true;
@@ -626,7 +640,7 @@ function idle(msg){
   $('count').textContent = '';
   $('msg').textContent = msg || '';
 }
-$('btnNext').onclick = () => { shown = false; render(st.pool.length ? '' : '全員ぶん出ました。'); };
+$('btnNext').onclick = () => { shown = false; $('kwho').value = ''; render(st.pool.length ? '' : '全員ぶん出ました。'); };
 
 let off = {};   // 個別に外した数字。{9:true} の形
 
@@ -661,7 +675,7 @@ function renderPicker(){
 }
 ['from', 'to'].forEach(id => { $(id).oninput = renderPicker; });
 $('pick').onchange = (e) => { $('pickWrap').classList.toggle('hide', !e.target.checked); renderPicker(); };
-$('useNames').onchange = (e) => { $('nameWrap').classList.toggle('hide', !e.target.checked); };
+$('useNames').onchange = (e) => { $('nameWrap').classList.toggle('hide', !e.target.checked); if (!st) $('kwhoWrap').classList.toggle('hide', e.target.checked); };
 $('btnAllOn').onclick = () => { off = {}; renderPicker(); };
 $('btnAllOff').onclick = () => { range().forEach(v => off[v] = true); renderPicker(); };
 $('btnNo49').onclick = () => {
@@ -686,10 +700,11 @@ function render(msg){
     $('who').textContent = st.done[d - 1].w + ' の数字';
     hit.textContent = String(st.done[d - 1].v); hit.className = 'hit' + (String(st.done[d - 1].v).length > 3 ? ' small' : '');
   } else {
-    $('who').textContent = left ? (whoNext() + '　どうぞ') : '全員引き終わりました';
+    $('who').textContent = left ? (st.names.length ? whoNext() + '　どうぞ' : (st.done.length + 1) + '人目　どうぞ') : '全員引き終わりました';
     hit.textContent = '－'; hit.className = 'hit blank';
   }
   setButtons();
+  $('kwhoWrap').classList.toggle('hide', !!st.names.length || shown || !left);
   const el = $('list');
   if (!d) el.innerHTML = '<div class="empty">まだ誰も引いていません</div>';
   else {
@@ -712,6 +727,7 @@ function render(msg){
   $('msg').textContent = msg || '';
 }
 let drawnAt = 0;
+$('kwho').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('kwho').blur(); $('btnDraw').click(); } });
 $('btnDraw').onclick = () => {
   if (shown) { if (Date.now() - drawnAt < 700) return; $('btnNext').onclick(); return; }   // 2回押しで、見る前に次へ進まないように
   if (st && !st.pool.length) { const r = $('list').closest('section'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (typeof gtag === 'function') gtag('event', 'kuji_result_view'); return; }
