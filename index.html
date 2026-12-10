@@ -32,7 +32,7 @@
   "offers": {"@type":"Offer","price":"0","priceCurrency":"JPY"},
   "inLanguage": "ja",
   "datePublished": "2026-09-06",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-11",
   "author": {"@type":"Organization","name":"web忍者の砦"},
   "publisher": {"@type":"Organization","name":"web忍者の砦","url":"https://kkpwebninja.com/"}
 }
@@ -79,7 +79,7 @@
    "name": "名前を入れて引けますか",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "引けます。「名前を入れて、誰が何番かを残す」にチェックを入れ、1行に1人ずつ書きます。引く人数は名前の数になり、書いた順に名前で案内されます。数字のほうが多いときは、小さいほうから人数ぶんだけを使います。同じ名前が2行あると1人として数えるので、同名の人は「たなかA」「たなかB」のように書き分けてください。名前の数より使える数字が少ないと始められません。"
+    "text": "引けます。「名前を入れて、誰が何番かを残す」にチェックを入れ、1行に1人ずつ書きます。引く人数は名前の数になります。引く画面に、まだ引いていない人の名前が並ぶので、来た人が自分の名前を押してから「引く」を押します。名前を押さなければ書いた順に進みます。数字のほうが多いときは、小さいほうから人数ぶんだけを使います。同じ名前が2行あると1人として数えるので、同名の人は「たなかA」「たなかB」のように書き分けてください。名前の数より使える数字が少ないと始められません。"
    }
   },
   {
@@ -294,6 +294,10 @@ main>.card:first-child{margin-top:14px}
 .kwho input{width:100%;min-height:48px;font-size:18px;padding:8px 12px;border:2px solid #E8D5B5;border-radius:12px;background:#fff;box-sizing:border-box}
 .kwho input:focus{outline:none;border-color:#F08A3C}
 .kwho.hide{display:none}
+/* 2026-12-11 名前を先に入れたとき: まだ引いていない人を並べ、引く人が自分の名前を押す（押さなければ書いた順） */
+.kpick{display:flex;flex-wrap:wrap;gap:8px}
+.kpick button{min-height:44px;padding:6px 14px;font-size:16px;font-weight:700;border:2px solid #E8D5B5;border-radius:99px;background:#fff;color:var(--ink,#3b2a14)}
+.kpick button[aria-pressed=true]{background:#F08A3C;border-color:#F08A3C;color:#fff}
 </style>
 <style id="kuji-stage">
 /* 2026-12-09 引く画面の演出: 抽選箱を振る→紙のくじが出て開く→紙吹雪。色は生成り・オレンジ・朱（暗くしない） */
@@ -357,6 +361,10 @@ main>.card:first-child{margin-top:14px}
         <label for="kwho">誰が引きますか？</label>
         <input id="kwho" type="text" maxlength="20" autocomplete="off" enterkeyhint="go" placeholder="名前（入れなくてもOK）">
       </div>
+      <div class="kwho hide" id="kpickWrap">
+        <label id="kpickLabel">誰が引きますか？（自分の名前を押す）</label>
+        <div class="kpick" id="kpick" role="group" aria-labelledby="kpickLabel"></div>
+      </div>
       <button class="k-btn k-btn-main d4-wide" id="btnDraw" type="button">引く</button>
       <div class="row" style="margin-top:8px">
         <button class="k-btn k-btn-sub" id="btnNext" type="button" disabled>次の人へ</button>
@@ -407,7 +415,7 @@ main>.card:first-child{margin-top:14px}
     <label class="f"><input type="checkbox" id="useNames"> 名前を入れて、誰が何番かを残す</label>
     <div id="nameWrap" class="hide">
       <textarea id="names" placeholder="たなか&#10;すずき&#10;さとう"></textarea>
-      <p class="note">1行に1人。名前の数だけ引きます。</p>
+      <p class="note">1行に1人。名前の数だけ引きます。引くときは、来た人が自分の名前を押します。</p>
     </div>
 
     <button class="k-btn k-btn-sub" id="btnStart" type="button" style="width:100%;margin-top:10px">この数字で始める</button>
@@ -468,7 +476,7 @@ main>.card:first-child{margin-top:14px}
     <h3>引いた履歴は残りますか</h3>
     <p>残ります。引いた結果と残りの数字は、その端末のブラウザの中に保存されます。途中で画面を閉じても、同じ端末で開き直せば続きから引けます。「最初から」を押すと結果を消して同じ数字を混ぜ直し、「この数字で始める」を押すと新しい数字で始め直します。名前も結果も外には送りません。ブラウザのプライベートモードでは保存できないことがあり、そのときは画面に知らせが出ます。</p>
     <h3>名前を入れて引けますか</h3>
-    <p>引けます。「名前を入れて、誰が何番かを残す」にチェックを入れ、1行に1人ずつ書きます。引く人数は名前の数になり、書いた順に名前で案内されます。数字のほうが多いときは、小さいほうから人数ぶんだけを使います。同じ名前が2行あると1人として数えるので、同名の人は「たなかA」「たなかB」のように書き分けてください。名前の数より使える数字が少ないと始められません。</p>
+    <p>引けます。「名前を入れて、誰が何番かを残す」にチェックを入れ、1行に1人ずつ書きます。引く人数は名前の数になります。引く画面に、まだ引いていない人の名前が並ぶので、来た人が自分の名前を押してから「引く」を押します。名前を押さなければ書いた順に進みます。数字のほうが多いときは、小さいほうから人数ぶんだけを使います。同じ名前が2行あると1人として数えるので、同名の人は「たなかA」「たなかB」のように書き分けてください。名前の数より使える数字が少ないと始められません。</p>
     <h3>4と9を外したり、欠席者の番号を抜いたりできますか</h3>
     <p>できます。「使う数字を個別に選ぶ」にチェックを入れると数字が1つずつ並び、押した数字を外せます。「4と9を外す」は、4・9・14・19のように末尾が4か9の数字をまとめて外すボタンです。</p>
     <h3>当たりやすい数字や順番はありますか</h3>
@@ -501,7 +509,7 @@ main>.card:first-child{margin-top:14px}
 
 <!-- WEBNINJA_UNIFIED_FOOTER -->
 <footer style="text-align:center;padding:2rem 1rem 2.5rem;font-size:.875rem;color:#5f6b7a;line-height:2;border-top:1px solid #f0e6d2;margin-top:2.5rem;background:#fffcf7;">
-  <div class="kkp-upd" style="font-size:.75rem;color:#6f6556">最終更新：<time datetime="2026-12-10">2026年12月10日</time></div>
+  <div class="kkp-upd" style="font-size:.75rem;color:#6f6556">最終更新：<time datetime="2026-12-11">2026年12月11日</time></div>
   <div style="font-weight:800;color:#6e5530;font-size:.875rem;margin-bottom:0.4rem;">web忍者の砦</div>
   <div class="kkp-anshin">会員登録なし・メールやパスワードの入力欄なし｜<a href="https://privacypolicy.kkpwebninja.com/#nyuryoku" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;display:inline-block;padding:10px 2px;">入力した内容の扱い</a></div>
   <div>
@@ -571,9 +579,27 @@ let st = null;      // {names, pool, done:[{w,v}], ...}
 let shown = false;  // いま当たりを出しているか
 
 function total(){ return st ? st.pool.length + st.done.length : 0; }
+let sel = null;   // 名前を先に入れたとき、押して選んだ人
+function remaining(){
+  const got = {}; st.done.forEach(r => { got[r.w] = 1; });
+  return st.names.filter(n => !got[n]);
+}
 function whoNext(){
-  const i = st.done.length;
-  return st.names.length ? st.names[i] : (i + 1) + '人目';
+  if (!st.names.length) return (st.done.length + 1) + '人目';
+  const r = remaining();
+  return (sel && r.indexOf(sel) >= 0) ? sel : (r[0] || '');
+}
+function renderPick(){
+  const show = !!(st && st.names.length && !shown && st.pool.length && remaining().length > 1);
+  $('kpickWrap').classList.toggle('hide', !show);
+  if (!show) return;
+  const box = $('kpick'), cur = whoNext(); box.innerHTML = '';
+  remaining().forEach(n => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    b.setAttribute('aria-pressed', n === cur);
+    b.onclick = () => { sel = n; sfx('tap'); render(); };
+    box.appendChild(b);
+  });
 }
 /* 2026-12-09 演出: 箱を振る（カラカラ）→紙のくじが出て開く→紙吹雪。動きを減らす設定なら待たずに出す */
 const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -603,6 +629,7 @@ function drawOne(){
   if (!st || !st.pool.length || shown || busy) return;
   const typed = $('kwho').value.trim();
   st.done.push({ w: (!st.names.length && typed) ? typed : whoNext(), v: st.pool.pop() });
+  sel = null;
   store(KEY, st);
   const open = () => {
     busy = false; shown = true; drawnAt = Date.now();
@@ -633,6 +660,7 @@ function idle(msg){
   $('kstage').classList.remove('open', 'pop'); $('kleft').textContent = '';
   $('who').textContent = IDLE_HINT;
   $('kwhoWrap').classList.toggle('hide', $('useNames').checked);
+  $('kpickWrap').classList.add('hide');
   $('hit').textContent = '－'; $('hit').className = 'hit blank';
   $('prog').style.width = '0';
   $('btnNext').disabled = $('btnReset').disabled = true;
@@ -705,6 +733,7 @@ function render(msg){
   }
   setButtons();
   $('kwhoWrap').classList.toggle('hide', !!st.names.length || shown || !left);
+  renderPick();
   const el = $('list');
   if (!d) el.innerHTML = '<div class="empty">まだ誰も引いていません</div>';
   else {
@@ -750,15 +779,15 @@ $('btnStart').onclick = () => {
     nums.length = names.length;   // 人数ぶんだけ使う
   }
   st = { names: names, pool: shuffle(nums), done: [] };
-  shown = false; store(KEY, st);
-  render(nums.length + '個を配ります。1人目からどうぞ。');
+  shown = false; sel = null; store(KEY, st);
+  render(nums.length + '個を配ります。' + (names.length ? '引く人の名前を押して「引く」。' : '1人目からどうぞ。'));
   document.querySelector('.draw').scrollIntoView({ block: 'center' });
 };
 $('btnReset').onclick = () => {
   if (!confirm('引いた結果を消して、混ぜ直します。よろしいですか。')) return;
   const nums = st.done.map(r => r.v).concat(st.pool);
   st = { names: st.names, pool: shuffle(nums), done: [] };
-  shown = false; store(KEY, st); render('混ぜ直しました。');
+  shown = false; sel = null; store(KEY, st); render('混ぜ直しました。');
 };
 
 renderPicker();
