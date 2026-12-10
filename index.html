@@ -298,6 +298,18 @@ main>.card:first-child{margin-top:14px}
 .kpick{display:flex;flex-wrap:wrap;gap:8px}
 .kpick button{min-height:44px;padding:6px 14px;font-size:16px;font-weight:700;border:2px solid #E8D5B5;border-radius:99px;background:#fff;color:var(--ink,#3b2a14)}
 .kpick button[aria-pressed=true]{background:#F08A3C;border-color:#F08A3C;color:#fff}
+/* 2026-12-11 操作と演出の見直し: 名前が多くても「引く」を押し下げない・箱を押しても引ける・取り消し・最新の行を目立たせる */
+.kpick{max-height:156px;overflow-y:auto;padding:2px}
+.kpick-n{font-weight:400;color:var(--k-text-2,#6f6556);font-size:14px}
+.kstage{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kstage.open,.kstage.busy{cursor:default}
+.kstage:not(.open):not(.busy):active .kbox{transform:scale(.96)}
+.kbox.shake.fast{animation-duration:.07s}
+.kslip.last::after{content:"さいごの1枚";position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:var(--k-shu,#C8432B);color:#fff;font-size:13px;font-weight:800;border-radius:99px;padding:2px 12px;white-space:nowrap}
+.kundo{display:block;margin:4px auto 0;min-height:44px;padding:0 14px;border:0;background:none;color:var(--k-text-2,#6f6556);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.kundo.hide{display:none}
+#list .item.new{background:#FBEFDC;border-radius:8px}
+.draw{overflow-x:clip}
 </style>
 <style id="kuji-stage">
 /* 2026-12-09 引く画面の演出: 抽選箱を振る→紙のくじが出て開く→紙吹雪。色は生成り・オレンジ・朱（暗くしない） */
@@ -353,7 +365,7 @@ main>.card:first-child{margin-top:14px}
           <span class="kbox-hole"></span>
           <span class="kbox-face"><b>くじ</b><small id="kleft"></small></span>
         </div>
-        <div class="kslip"><span class="kslip-fold" aria-hidden="true"></span><div class="hit blank" id="hit">－</div></div>
+        <div class="kslip" id="kslipEl"><span class="kslip-fold" aria-hidden="true"></span><div class="hit blank" id="hit">－</div></div>
         <div class="kconf" id="kconf" aria-hidden="true"></div>
       </div>
       <div class="k-bar kuji-bar"><i id="prog" style="width:0"></i></div>
@@ -370,6 +382,7 @@ main>.card:first-child{margin-top:14px}
         <button class="k-btn k-btn-sub" id="btnNext" type="button" disabled>次の人へ</button>
         <button class="k-btn k-btn-sub" id="btnReset" type="button" disabled>最初から</button>
       </div>
+      <button class="kundo hide" id="kundo" type="button">いまの1回を取り消す</button>
       <p class="note" id="msg"></p>
       <button class="ksnd" id="ksnd" type="button" aria-pressed="true">音あり</button>
     </div>
@@ -590,14 +603,20 @@ function whoNext(){
   return (sel && r.indexOf(sel) >= 0) ? sel : (r[0] || '');
 }
 function renderPick(){
-  const show = !!(st && st.names.length && !shown && st.pool.length && remaining().length > 1);
+  const r = (st && st.names.length && st.pool.length) ? remaining() : [];
+  // 引く前は2人以上のときだけ。引いた直後は「次は誰？」として出し、名前を押すとそのまま次へ進む（押す回数を減らす）
+  const show = !busy && (shown ? r.length >= 1 : r.length > 1);
   $('kpickWrap').classList.toggle('hide', !show);
   if (!show) return;
-  const box = $('kpick'), cur = whoNext(); box.innerHTML = '';
-  remaining().forEach(n => {
+  $('kpickLabel').innerHTML = (shown ? '次は誰？（名前を押すと次へ）' : '誰が引きますか？（自分の名前を押す）') + ' <span class="kpick-n">のこり' + r.length + '人</span>';
+  const box = $('kpick'), cur = shown ? '' : whoNext(); box.innerHTML = '';
+  r.forEach(n => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
     b.setAttribute('aria-pressed', n === cur);
-    b.onclick = () => { sel = n; sfx('tap'); render(); };
+    b.onclick = () => {
+      if (shown) { if (Date.now() - drawnAt < 700) return; shown = false; $('kwho').value = ''; }
+      sel = n; sfx('tap'); render();
+    };
     box.appendChild(b);
   });
 }
@@ -625,6 +644,12 @@ function burst(n){
   }
 }
 let busy = false;
+function buzz(p){ try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(p); } catch (e) {} }
+function finish(){
+  // 全員ぶん出たら少し大きく祝う
+  setTimeout(() => { sfx('win'); burst(70); }, 450);
+  $('msg').textContent = '全員ぶん出ました。下の「引いた結果」で一覧を見られます。';
+}
 function drawOne(){
   if (!st || !st.pool.length || shown || busy) return;
   const typed = $('kwho').value.trim();
@@ -634,16 +659,29 @@ function drawOne(){
   const open = () => {
     busy = false; shown = true; drawnAt = Date.now();
     render();
+    $('kundo').classList.remove('hide');
     const sg = $('kstage'); sg.classList.remove('pop'); void sg.offsetWidth; sg.classList.add('pop');
     sfx('reveal'); burst(36);
   };
-  if (REDUCE) { open(); return; }
-  busy = true;
-  $('btnDraw').disabled = true;
+  const last = !st.pool.length;
+  $('kslipEl').classList.toggle('last', last);
+  if (REDUCE) { open(); if (last) finish(); return; }
+  busy = true; renderPick();
+  $('btnDraw').disabled = true; $('kundo').classList.add('hide');
+  $('kstage').classList.add('busy');
   $('who').textContent = st.done[st.done.length - 1].w + '　引いています…';
   const box = $('kbox'); box.classList.add('shake');
-  let k = 0; const t = setInterval(() => { sfx('tick'); if (++k >= 7) clearInterval(t); }, 115);
-  setTimeout(() => { box.classList.remove('shake'); open(); }, 900);
+  // カラカラがだんだん速くなる（最後の1枚は少し長め）
+  const steps = last ? [150, 130, 115, 100, 85, 72, 62, 55, 50, 48] : [140, 120, 100, 85, 72, 62, 55, 50];
+  let k = 0, acc = 0;
+  steps.forEach((d, i) => { acc += d; setTimeout(() => { sfx('tick'); if (i === 3) box.classList.add('fast'); }, acc); });
+  buzz([20, 60, 20, 60, 20]);
+  setTimeout(() => {
+    box.classList.remove('shake', 'fast'); $('kstage').classList.remove('busy');
+    open();
+    buzz(60);
+    if (last) finish();
+  }, acc + 120);
 }
 function setButtons(){
   const left = st.pool.length;
@@ -657,7 +695,7 @@ function setButtons(){
   $('count').textContent = '（' + st.done.length + ' / ' + total() + '人）';
 }
 function idle(msg){
-  $('kstage').classList.remove('open', 'pop'); $('kleft').textContent = '';
+  $('kstage').classList.remove('open', 'pop'); $('kleft').textContent = '押して引く';
   $('who').textContent = IDLE_HINT;
   $('kwhoWrap').classList.toggle('hide', $('useNames').checked);
   $('kpickWrap').classList.add('hide');
@@ -732,14 +770,15 @@ function render(msg){
     hit.textContent = '－'; hit.className = 'hit blank';
   }
   setButtons();
+  if (!shown) $('kundo').classList.add('hide');
   $('kwhoWrap').classList.toggle('hide', !!st.names.length || shown || !left);
   renderPick();
   const el = $('list');
   if (!d) el.innerHTML = '<div class="empty">まだ誰も引いていません</div>';
   else {
     el.innerHTML = '';
-    st.done.forEach(r => {
-      const row = document.createElement('div'); row.className = 'item';
+    st.done.forEach((r, i) => {
+      const row = document.createElement('div'); row.className = 'item' + (i === d - 1 ? ' new' : '');
       const n = document.createElement('span'); n.className = 'n'; n.textContent = r.v;
       const t = document.createElement('span'); t.className = 't'; t.textContent = r.w;
       row.appendChild(n); row.appendChild(t); el.appendChild(row);
@@ -756,6 +795,17 @@ function render(msg){
   $('msg').textContent = msg || '';
 }
 let drawnAt = 0;
+$('kstage').addEventListener('click', () => { if (!shown && !busy) $('btnDraw').click(); });
+$('kundo').onclick = () => {
+  if (!st || !shown || !st.done.length) return;
+  const r = st.done.pop();
+  st.pool.push(r.v); st.pool = shuffle(st.pool);   // 数字は箱に戻して混ぜ直す（同じ数字が出るとは限らない）
+  shown = false; sel = st.names.length ? r.w : null;
+  $('kwho').value = st.names.length ? '' : (/人目$/.test(r.w) ? '' : r.w);
+  $('kslipEl').classList.remove('last');
+  store(KEY, st); sfx('tap');
+  render('いまの1回を取り消しました。数字は箱に戻して混ぜ直しています。');
+};
 $('kwho').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('kwho').blur(); $('btnDraw').click(); } });
 $('btnDraw').onclick = () => {
   if (shown) { if (Date.now() - drawnAt < 700) return; $('btnNext').onclick(); return; }   // 2回押しで、見る前に次へ進まないように
