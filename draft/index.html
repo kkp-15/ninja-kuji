@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F08A3C">
+<title>ドラフトくじ｜指名が重なったら抽選で決める・忘年会の取り合いに</title>
+<meta name="description" content="欲しいものを1人ずつこっそり指名して、重なったらくじで決めるドラフト会議ふうのくじ。料理の取り分け・景品・担当決めに。スマホ1台・無料・登録不要。">
+<link rel="canonical" href="https://kuji.kkpwebninja.com/draft/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ドラフトくじ｜指名が重なったら抽選で決める">
+<meta property="og:description" content="1人ずつこっそり指名、重なったらくじ。はずれた人は残りから指名し直し。">
+<meta property="og:url" content="https://kuji.kkpwebninja.com/draft/">
+<meta property="og:site_name" content="くじの術">
+<meta property="og:image" content="https://kuji.kkpwebninja.com/ogp.jpg?d=20261023b">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://kuji.kkpwebninja.com/ogp.jpg?d=20261023b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ドラフトくじ",
+  "url": "https://kuji.kkpwebninja.com/draft/",
+  "description": "欲しいものを1人ずつ指名し、重なった候補だけくじで決める無料のドラフトくじ。はずれた人は残りから指名し直します。",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "offers": {"@type":"Offer","price":"0","priceCurrency":"JPY"},
+  "author": {"@type":"Organization","name":"web忍者の砦"}
+}
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // 本番ドメインだけで計測する（*.pages.dev に来るボットの0秒訪問で数字が崩れていたため）
+  if (/(^|\.)kkpwebninja\.com$/.test(location.hostname)) {
+    var gs = document.createElement('script'); gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=G-2LM85GJN0L';
+    document.head.appendChild(gs);
+    gtag('js', new Date());
+    gtag('config', 'G-2LM85GJN0L');
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<!-- 筆と太字はこのページで使う字だけ（python3 ~/test/kkp-kit/fonttext.py index.html --extra "ドラフト終了おつかれさまでした巡目が終わりました全員の指名がそろいました"） -->
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=RocknRoll+One&display=swap&text=%2C-0123456789APQRabeimnotwz%C2%A9%C2%B7%E2%80%94%E3%80%81%E3%80%82%E3%80%8C%E3%80%8D%E3%80%9C%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8A%E3%81%8B%E3%81%8C%E3%81%8D%E3%81%8F%E3%81%91%E3%81%93%E3%81%95%E3%81%97%E3%81%98%E3%81%99%E3%81%9A%E3%81%9B%E3%81%9D%E3%81%9F%E3%81%A0%E3%81%A1%E3%81%A3%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%A9%E3%81%AA%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B0%E3%81%B6%E3%81%B8%E3%81%B9%E3%81%BB%E3%81%BE%E3%82%80%E3%82%81%E3%82%82%E3%82%84%E3%82%87%E3%82%88%E3%82%89%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%8D%E3%82%8F%E3%82%92%E3%82%93%E3%82%A2%E3%82%A3%E3%82%A4%E3%82%A6%E3%82%A7%E3%82%AA%E3%82%AB%E3%82%AF%E3%82%B1%E3%82%B2%E3%82%B3%E3%82%B4%E3%82%B5%E3%82%B7%E3%82%B8%E3%82%B9%E3%82%BA%E3%82%BC%E3%83%80%E3%83%81%E3%83%83%E3%83%86%E3%83%87%E3%83%88%E3%83%89%E3%83%8B%E3%83%8D%E3%83%90%E3%83%91%E3%83%93%E3%83%95%E3%83%96%E3%83%97%E3%83%9A%E3%83%9B%E3%83%9D%E3%83%9E%E3%83%A0%E3%83%A1%E3%83%A3%E3%83%A9%E3%83%AA%E3%83%AB%E3%83%AC%E3%83%AD%E3%83%AF%E3%83%B3%E3%83%BB%E3%83%BC%E4%B8%80%E4%B8%8B%E4%B8%A6%E4%B8%AD%E4%B8%B8%E4%BA%86%E4%BA%88%E4%BA%8B%E4%BA%8C%E4%BA%A4%E4%BA%BA%E4%BB%95%E4%BB%98%E4%BC%9A%E4%BC%9D%E4%BD%95%E4%BD%9C%E4%BD%BF%E5%80%8B%E5%80%99%E5%80%A4%E5%85%A5%E5%85%A8%E5%85%B1%E5%86%85%E5%86%86%E5%87%BA%E5%88%86%E5%88%9D%E5%88%A5%E5%88%B7%E5%89%8D%E5%8A%9B%E5%8A%A0%E5%8A%B9%E5%8D%94%E5%8D%B0%E5%8F%82%E5%8F%96%E5%8F%B0%E5%8F%B7%E5%90%88%E5%90%8C%E5%90%8D%E5%90%91%E5%92%8C%E5%93%81%E5%93%A1%E5%95%8F%E5%9B%9E%E5%A0%B4%E5%A3%B0%E5%A4%96%E5%A4%A9%E5%A7%8B%E5%AD%97%E5%AE%89%E5%AE%9A%E5%AE%B6%E5%AE%B9%E5%AF%BE%E5%B1%8A%E5%B7%A1%E5%B8%83%E5%B8%AD%E5%B9%B4%E5%BA%A7%E5%BC%95%E5%BD%93%E5%BD%A2%E5%BF%8D%E5%BF%98%E6%83%85%E6%88%90%E6%89%8B%E6%89%B1%E6%8A%BD%E6%8B%85%E6%8C%81%E6%8C%87%E6%8E%A2%E6%8F%9B%E6%95%B0%E6%96%99%E6%96%B9%E6%97%A9%E6%99%AF%E6%9C%80%E6%9C%88%E6%9C%89%E6%9C%9F%E6%9C%AB%E6%9C%AC%E6%9E%9C%E6%A5%BD%E6%AC%84%E6%AC%A1%E6%AC%B2%E6%AD%A3%E6%AE%8B%E6%AE%B5%E6%AF%9B%E6%B0%97%E6%B1%BA%E6%B8%A1%E6%BC%94%E7%82%B9%E7%89%9B%E7%8F%AD%E7%90%86%E7%94%B3%E7%95%AA%E7%99%BB%E7%9B%AE%E7%9B%B4%E7%9B%B8%E7%A0%A6%E7%A5%A8%E7%AB%AF%E7%AD%89%E7%AE%97%E7%B5%82%E7%B5%90%E7%B6%9A%E7%B7%8F%E8%80%85%E8%82%89%E8%87%AA%E8%91%89%E8%A1%8C%E8%A1%93%E8%A1%A8%E8%A3%9C%E8%A4%87%E8%A6%8B%E8%A8%80%E8%A8%88%E8%A8%AD%E8%B2%B7%E8%BE%BC%E9%80%81%E9%80%9A%E9%80%B2%E9%81%8A%E9%81%95%E9%81%B8%E9%85%8D%E9%87%8D%E9%8C%B2%E9%96%89%E9%96%8B%E9%99%90%E9%9B%86%E9%9D%A2%E9%A0%86%E9%A1%8C%E9%A1%8D%E9%BB%92%EF%BC%88%EF%BC%89%EF%BC%8D%EF%BC%9F%EF%BD%9C" rel="stylesheet">
+<!-- 共通部品 D4（kkp-kit を kit/ にコピーしたもの。中は手で直さず kkp-kit 側で直して sync.sh） -->
+<link rel="stylesheet" href="/kit/kit.css?v=f72513b">
+<script src="/kit/kit.js?v=f72513b" defer></script>
+<style>
+:root{--orange:#F08A3C;--orange-deep:#E06A20;--cream:#FBEFDC;--cream-deep:#F7E3C6;
+  --ink:#4A3B28;--ink-soft:#7e6b58;--line:#EFD9B6;--paper:#FFFCF7;--ok:#5BB97E;--red:#D9534F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+  line-height:1.7;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,var(--orange),var(--orange-deep));color:#fff;padding:13px 16px;text-align:center}
+header h1{margin:0;font-size:18px;font-weight:800}
+header p{margin:3px 0 0;font-size:14px;opacity:.95}
+main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:12px}
+h2{font-size:15.5px;margin:0 0 10px;font-weight:800}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:13px;padding:13px 14px;font-weight:800;font-size:15px;color:#1f1a17;background:var(--orange)}
+.btn.big{width:100%;min-height:56px;font-size:17px}
+.btn.g{background:var(--ok)}
+.btn2{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
+.btn:disabled,.btn2:disabled{opacity:.4;cursor:not-allowed}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+textarea,input[type=text],input[type=number],select{width:100%;border:2px solid var(--line);border-radius:12px;
+  padding:11px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+textarea{min-height:120px;line-height:1.9;resize:vertical}
+label.f{display:block;font-size:14px;font-weight:800;margin:10px 0 4px}
+label.f:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;min-height:44px;margin:4px 0}
+label.f input[type=checkbox]{width:20px;height:20px;margin:0;flex:none}
+.note{font-size:14px;color:var(--ink-soft);margin:8px 0 0}
+.hide{display:none!important}
+
+/* 引く画面 */
+.draw{background:var(--cream);border:2px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center}
+.who{font-size:14px;font-weight:800;color:var(--ink-soft)}
+.hit{font-size:52px;font-weight:800;line-height:1.25;margin:10px 0 4px;color:var(--orange-deep);
+  min-height:78px;display:flex;align-items:center;justify-content:center;word-break:break-word}
+.hit.small{font-size:30px}
+.hit.blank{color:var(--ink-soft);font-size:22px;font-weight:700}
+.bar{height:6px;background:var(--cream-deep);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar>i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .25s}
+
+/* 一覧 */
+.list{max-height:300px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
+.item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.item:last-child{border-bottom:0}
+.item .n{min-width:34px;text-align:center;font-weight:800;color:var(--orange-deep);
+  border:1.5px solid var(--line);border-radius:8px;padding:1px 4px}
+.item .t{flex:1;word-break:break-word}
+.empty{padding:20px 12px;text-align:center;color:var(--ink-soft);font-size:14px}
+
+/* 座席表 */
+.seats{display:grid;gap:6px;margin-top:8px}
+.seat{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:7px 4px;text-align:center;
+  font-size:14px;line-height:1.4;min-height:52px;display:flex;flex-direction:column;justify-content:center}
+.seat b{display:block;font-size:14px;color:var(--orange-deep)}
+.seat.free{background:var(--cream-deep);color:var(--ink-soft)}
+
+/* 使い方 */
+.howto{margin-top:12px;padding:11px 12px;background:var(--cream);border:1px solid var(--line);border-radius:12px}
+.howto>b{display:block;font-size:14px;margin-bottom:4px}
+.howto ol{margin:6px 0 0;padding-left:1.3em;font-size:14px;line-height:1.95}
+
+
+/* 数字を個別に選ぶ */
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;
+  margin-top:8px;max-height:230px;overflow-y:auto;padding:2px}
+.numchip{border:2px solid var(--line);border-radius:10px;background:#fff;padding:9px 2px;
+  text-align:center;font-weight:800;font-size:14px;cursor:pointer;user-select:none;color:var(--ink)}
+.numchip.on{border-color:var(--orange);background:var(--cream);color:var(--orange-deep)}
+.numchip.off{opacity:.4}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1.5px solid var(--line);border-radius:8px;padding:4px 9px;font-size:14px;
+  font-weight:800;color:var(--ink-soft);background:#fff}
+.chip.done{border-color:var(--orange);color:var(--orange-deep);background:var(--cream)}
+
+/* 見た目の調整（2026-09-24・AIっぽさを消す）: 影・大きな角丸・クリーム全面の地をやめる（測定から生成し、機能・広告表示に関わる部品は手で除外）。元のルールは上に残し上書き。 */
+body { background: #fff; }
+section.card, div.draw, div.bar, #btnDraw, #btnStart, #list, #all, div.howto { border-radius: 8px; }
+#prog, #btnNext, #btnReset { border-radius: 6px; }
+#btnNext{display:none}
+/* ===== 2026-10-19 共通部品 D4（ストリート和忍者）に見た目をそろえる =====
+   色・ふち・影・書体だけ（kit/kit.css の部品を使う）。並び・操作・GA4・広告・JSON-LD・title は変えない。 */
+body.k-page{background:var(--k-surface);color:var(--k-sumi)}
+:root{--ink:var(--k-sumi);--ink-soft:#5b4a3e;--line:rgba(31,26,23,.2);--orange:var(--k-orange);--orange-deep:var(--k-shu)}
+header{position:relative;isolation:isolate;overflow:hidden;background:var(--k-kinari) url(/kit/img/d4-washi.webp) 0 0/320px auto;color:var(--k-sumi);border-bottom:var(--k-bw) solid var(--k-sumi)}
+header h1{font-family:var(--k-brush);font-weight:400;font-size:22px;letter-spacing:.06em;line-height:1.3;font-feature-settings:"palt" 1}
+header p{color:var(--k-text-2);opacity:1}
+.d4-ninja{position:absolute;right:14px;bottom:6px;width:14px;opacity:.36;pointer-events:none;z-index:-1}
+header>p{padding-inline:24px}
+.card{background:var(--k-surface) url(/kit/img/d4-washi.webp) 0 0/320px auto;border:var(--k-bw) solid var(--k-sumi);border-radius:var(--k-r);box-shadow:var(--k-sh-l)}
+section.card{border-radius:var(--k-r)}
+.card h2,main h2{font-family:var(--k-head);font-weight:800;font-size:19px;letter-spacing:.02em;line-height:1.3;font-feature-settings:"palt" 1}
+/* ボタン: 主＝木札（1画面に1つ）／副＝生成り／小＝朱 */
+.d4-wide{display:flex;width:100%}
+.k-btn-sub{font-size:15px;padding:0 12px}
+.k-btn-sm{font-size:15px}
+textarea,input[type=text],input[type=number],select{border:var(--k-bw-s) solid var(--k-sumi);border-radius:var(--k-r);background:#fff}
+.bar{height:12px;border:var(--k-bw-s) solid var(--k-sumi);background:var(--k-surface);box-shadow:var(--k-sh-s)}
+.bar>i{background:var(--k-moegi)}
+/* 2026-10-21 進み具合は kit の k-bar（オレンジ・墨のふち）に。引いた数字は札が横から置かれる（k-reveal-fuda） */
+.kuji-bar{margin:10px 0 4px}
+.list{border:var(--k-bw-s) solid var(--k-sumi);border-radius:var(--k-r);background:#fff}
+details>summary{color:var(--k-sumi);text-decoration:underline;text-decoration-color:var(--k-orange);text-decoration-thickness:2px;text-underline-offset:4px}
+.note a,.read a,.howto a{color:var(--k-sumi);font-weight:700;text-decoration:underline;text-decoration-color:var(--k-orange);text-decoration-thickness:2px;text-underline-offset:3px}
+.draw{background:var(--k-kinari);border:var(--k-bw-s) solid var(--k-sumi);border-radius:var(--k-r)}
+.who{color:var(--k-text-2)}
+.hit{color:var(--k-shu)}
+.hit.blank{color:#5b4a3e}
+.item .n{border:var(--k-bw-s) solid var(--k-sumi);border-radius:var(--k-r);color:var(--k-shu)}
+.seat{border:var(--k-bw-s) solid var(--k-sumi);border-radius:var(--k-r)}
+.seat b{color:var(--k-shu)}
+.seat.free{background:var(--k-kinari);color:#5b4a3e}
+.numchip{border:var(--k-bw-s) solid var(--k-sumi);border-radius:var(--k-r);box-shadow:var(--k-sh-s);font-family:var(--k-bold);font-weight:400}
+.numchip.on{border-color:var(--k-sumi);background:var(--k-shu);color:#fff}
+.numchip.off{opacity:.45;box-shadow:none;transform:translate(3px,3px)}
+.chip{border:var(--k-bw-s) solid var(--k-sumi);border-radius:var(--k-r-pill)}
+.chip.done{border-color:var(--k-sumi);background:var(--k-shu);color:#fff}
+.howto{background:var(--k-kinari);border:var(--k-bw-s) solid var(--k-sumi);border-radius:var(--k-r)}
+.howto>b{font-family:var(--k-head);font-weight:800;letter-spacing:.02em}
+.read{color:var(--k-sumi)}
+.read h2{border:0;background:none;padding:0;color:var(--k-sumi)}
+.read h2 .k-hd{font-size:20px}
+.read h2:has(.k-hd){margin-bottom:12px}
+.read h3{color:var(--k-sumi)}
+#pickArea .nums{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));max-height:none;margin:8px 0 10px}
+#pickArea .numchip{min-height:48px;font-size:15px;word-break:break-all;font-family:inherit;font-weight:800}
+#pickArea .list{margin:8px 0 10px;background:#fff}
+.item b.ok{color:#2f7a4a;white-space:nowrap}.item b.ng{color:var(--k-shu);white-space:nowrap}.item b.wait{color:#5b4a3e;white-space:nowrap}
+@media print{header,#stage,#setup,.howto,.kkp-rel,footer,.row,section.card:last-of-type{display:none!important}}
+</style>
+<!-- kkp-rel-d4:start -->
+<style id="kkp-rel-d4">
+/* あわせて使えるアプリ（統一仕様の欄）を D4 に: 和紙の面・筆の見出し・墨の字＋オレンジの下線＋道しるべ。入れ物なので影なし（kit: 影は押せるものだけ）。中身とリンクは触らない（インライン style に勝つため !important） */
+@media screen{
+.kkp-rel{box-sizing:border-box;background:var(--k-kinari) url(/kit/img/d4-washi.webp) 0 0/320px auto!important;border:var(--k-bw-s) solid var(--k-sumi)!important;border-radius:var(--k-r)!important;box-shadow:none!important;padding:12px 16px 6px!important;color:var(--k-sumi);text-align:left}
+.kkp-rel>div:first-child,.kkp-rel>b:first-child{display:block;margin:0 0 4px!important;padding:0!important;border:0!important;font-family:var(--k-head)!important;font-weight:800!important;font-size:19px!important;line-height:1.3!important;letter-spacing:.02em;color:var(--k-sumi)!important;font-feature-settings:"palt" 1}
+.kkp-rel>a{display:flex!important;align-items:center;gap:12px;box-sizing:border-box;min-height:48px;margin:0!important;padding:10px 0!important;border:0!important;border-top:1px dashed var(--k-line-soft)!important;background:none!important;color:var(--k-sumi)!important;font-size:15px!important;font-weight:700!important;line-height:1.55!important;letter-spacing:.02em;text-decoration:underline!important;text-decoration-color:var(--k-orange)!important;text-decoration-thickness:2px!important;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
+.kkp-rel>a::after{content:"";flex:none;width:26px;height:17px;margin-left:auto;background:var(--k-sign) center/100% 100% no-repeat;transition:transform .2s}
+.kkp-rel>a:hover{color:var(--k-shu)!important}
+.kkp-rel>a:hover::after,.kkp-rel>a:active::after,.kkp-rel>a:focus-visible::after{transform:translateX(4px)}
+}
+@media screen and (max-width:712px){.kkp-rel{max-width:calc(100vw - 24px)!important;margin-left:auto!important;margin-right:auto!important}}
+
+/* 2026-10-21 読みやすさ: kit の13pxの札・注記はこのサイトでは14pxに（kit 側の次の版で直すまでの上書き） */
+.k-tag,.k-upd,.k-result small,.k-install-t span,.k-teaser-asof,.k-teaser-host .mt-asof,.k-teaser-host .mt-badge,.k-seg>button small,.k-seg>label small{font-size:14px}
+</style>
+<!-- kkp-rel-d4:end -->
+</head>
+<body class="k-page">
+<header>
+  <img class="d4-ninja" src="/kit/img/d4-ninja.webp" alt="" aria-hidden="true">
+  <h1>ドラフトくじ</h1>
+  <p>こっそり指名して、重なったらくじで決める</p>
+</header>
+
+<main>
+  <section class="card">
+    <div class="draw" id="stage">
+      <div class="who" id="who">候補と名前を入れて「ドラフトを始める」（設定は下）</div>
+      <div class="hit blank" id="hit">－</div>
+      <div id="pickArea"></div>
+      <div class="k-bar kuji-bar"><i id="prog" style="width:0"></i></div>
+      <button class="k-btn k-btn-main d4-wide" id="btnMain" type="button">ドラフトを始める</button>
+      <p class="note" id="msg"></p>
+    </div>
+  </section>
+
+  <section class="card" id="setup">
+    <h2>候補と参加者</h2>
+    <label class="f" for="items">取り合う候補（1行に1つ）</label>
+    <textarea id="items" placeholder="大根&#10;たまご&#10;はんぺん&#10;ちくわ&#10;牛すじ&#10;餅巾着"></textarea>
+    <label class="f" for="names">参加する人（1行に1人）</label>
+    <textarea id="names" placeholder="たなか&#10;すずき&#10;さとう"></textarea>
+    <label class="f" for="rounds">1人いくつ取る（何巡するか）</label>
+    <select id="rounds"></select>
+    <button class="k-btn k-btn-sub" id="btnStart" type="button" style="width:100%;margin-top:10px">この内容で始める</button>
+    <p class="note">料理の取り分け、景品、担当の仕事決めに。指名が重なった候補だけ、くじで決めます。</p>
+  </section>
+
+  <section class="card">
+    <h2>指名の結果 <span id="count" style="color:var(--ink-soft);font-size:14px"></span></h2>
+    <div id="table"><div class="empty">まだ始まっていません</div></div>
+    <div class="row" style="margin-top:8px">
+      <button class="k-btn k-btn-sub" id="btnPrint" type="button" onclick="window.print()">印刷する</button>
+      <button class="k-btn k-btn-sub" id="btnReset" type="button" disabled>最初から</button>
+    </div>
+
+    <div class="howto">
+      <b>使い方</b>
+      <ol>
+        <li>候補と参加する人を入れて始める</li>
+        <li>スマホを回して、1人ずつ欲しい候補をこっそり指名する</li>
+        <li>全員そろったら「開票」。1人だけの指名はそのまま決まり</li>
+        <li>重なった候補はくじ。はずれた人は残りから指名し直す</li>
+        <li>全員1つずつ決まったら次の巡へ</li>
+      </ol>
+      <p class="note">閉じても続きから遊べます。名前と候補は端末の中だけに残し、外には送りません。</p>
+    </div>
+  </section>
+
+  <!-- 2026-12-17 結果の下に景品（トップの「よく選ばれている景品」と同じ2点・楽天で12/17に確認済み） -->
+  <aside class="k-aff" data-zone="affiliate_kuji_draft">
+      <p class="k-aff-h"><span class="k-aff-pr">PR</span>景品をドラフトで取り合うなら（よく選ばれている景品）</p>
+      <div class="k-aff-item">
+        <a class="k-aff-img" href="https://hb.afl.rakuten.co.jp/hgc/11008fdf.72a391c0.11008fe0.307a7b09/_RTLink159751?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmokuroku%2F10000018%2F&amp;m=https%3A%2F%2Fitem.rakuten.co.jp%2Fmokuroku%2F10000018%2F" target="_blank" rel="nofollow sponsored noopener" data-store="rakuten" data-item="disney_mokuroku"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/mokuroku/cabinet/design/item/m_item_tdl.jpg?_ex=200x200" width="88" height="88" loading="lazy" alt="ディズニーのペアチケット目録"></a>
+        <div class="k-aff-txt"><b>ディズニーのペアチケット目録（A3パネル付き）</b><span class="k-aff-desc">ランドかシーを選べる。当たった人がQRで申し込む形で、有効期限なし。</span>
+          <div class="k-aff-btns"><a class="k-aff-rakuten" href="https://hb.afl.rakuten.co.jp/hgc/11008fdf.72a391c0.11008fe0.307a7b09/_RTLink159751?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmokuroku%2F10000018%2F&amp;m=https%3A%2F%2Fitem.rakuten.co.jp%2Fmokuroku%2F10000018%2F" target="_blank" rel="nofollow sponsored noopener" data-store="rakuten" data-item="disney_mokuroku">楽天で見る</a><a class="k-aff-amazon" href="https://www.amazon.co.jp/s?k=%E6%99%AF%E5%93%81%20%E7%9B%AE%E9%8C%B2%20%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%20%E3%83%9A%E3%82%A2%E3%83%81%E3%82%B1%E3%83%83%E3%83%88&amp;tag=kkp15-22" target="_blank" rel="nofollow sponsored noopener" data-store="amazon" data-item="disney_mokuroku">Amazonで見る</a></div></div>
+      </div>
+      <div class="k-aff-item">
+        <a class="k-aff-img" href="https://hb.afl.rakuten.co.jp/hgc/11008fdf.72a391c0.11008fe0.307a7b09/_RTLink159751?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsyabumaru%2Fp5000%2F&amp;m=https%3A%2F%2Fitem.rakuten.co.jp%2Fsyabumaru%2Fp5000%2F" target="_blank" rel="nofollow sponsored noopener" data-store="rakuten" data-item="wagyu_mokuroku"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/syabumaru/cabinet/shohin01/etc/sonota6/p5000v2_2.jpg?_ex=200x200" width="88" height="88" loading="lazy" alt="黒毛和牛の目録"></a>
+        <div class="k-aff-txt"><b>黒毛和牛の目録 5,000円（A4パネル付き）</b><span class="k-aff-desc">会場ではパネルを渡すだけ。お肉はあとで家に届く。2等・3等にちょうどよい値段。</span>
+          <div class="k-aff-btns"><a class="k-aff-rakuten" href="https://hb.afl.rakuten.co.jp/hgc/11008fdf.72a391c0.11008fe0.307a7b09/_RTLink159751?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsyabumaru%2Fp5000%2F&amp;m=https%3A%2F%2Fitem.rakuten.co.jp%2Fsyabumaru%2Fp5000%2F" target="_blank" rel="nofollow sponsored noopener" data-store="rakuten" data-item="wagyu_mokuroku">楽天で見る</a><a class="k-aff-amazon" href="https://www.amazon.co.jp/s?k=%E6%99%AF%E5%93%81%20%E7%9B%AE%E9%8C%B2%20%E9%BB%92%E6%AF%9B%E5%92%8C%E7%89%9B&amp;tag=kkp15-22" target="_blank" rel="nofollow sponsored noopener" data-store="amazon" data-item="wagyu_mokuroku">Amazonで見る</a></div></div>
+      </div>
+    </aside>
+
+  <section class="card">
+    <h2>ほかのくじ</h2>
+    <a href="/" style="display:block;padding:.5rem 0;color:#1565c0;text-decoration:none;font-size:.95rem;line-height:1.6;border-top:1px solid var(--line)">くじの術（数字を引く） — 順番・当番・番号を1人ずつ引く</a>
+    <a href="/team/" style="display:block;padding:.5rem 0;color:#1565c0;text-decoration:none;font-size:.95rem;line-height:1.6;border-top:1px solid var(--line)">チーム分けくじ — 1人ずつ引いて班を決める</a>
+    <a href="/present/" style="display:block;padding:.5rem 0;color:#1565c0;text-decoration:none;font-size:.95rem;line-height:1.6;border-top:1px solid var(--line)">プレゼント交換くじ — 渡す相手を引く。自分には当たらない</a>
+    <a href="/seki/" style="display:block;padding:.5rem 0;color:#1565c0;text-decoration:none;font-size:.95rem;line-height:1.6;border-top:1px solid var(--line)">席決めくじ — 席番号を引く。座席表も出る</a>
+    <a href="/junban/" style="display:block;padding:.5rem 0;color:#1565c0;text-decoration:none;font-size:.95rem;line-height:1.6;border-top:1px solid var(--line)">順番決めくじ — 出番を引く。進行表も出る</a>
+  </section>
+</main>
+
+<!-- WEBNINJA_RELATED_APPS -->
+<div class="kkp-rel" style="max-width:680px;margin:2rem auto 0;padding:1rem 1.2rem;background:#fffcf7;border:1px solid #f0e6d2;border-radius:12px;font-family:inherit;">
+  <div style="font-weight:800;color:#6e5530;font-size:0.9rem;margin-bottom:0.3rem;">あわせて使えるアプリ</div>
+  <a href="https://bingomachine.kkpwebninja.com/" style="display:block;padding:0.4rem 0;color:#1565c0;text-decoration:none;font-size:0.92rem;line-height:1.6;border-top:1px solid #f3ecd9;">ビンゴマシン — 1〜75を重複なしで抽選（忘年会・二次会に）</a>
+  <a href="https://dice.kkpwebninja.com/" style="display:block;padding:0.4rem 0;color:#1565c0;text-decoration:none;font-size:0.92rem;line-height:1.6;border-top:1px solid #f3ecd9;">サイコロの術 — スマホがオンラインダイスに</a>
+  <a href="https://wordwolf.kkpwebninja.com/" style="display:block;padding:0.4rem 0;color:#1565c0;text-decoration:none;font-size:0.92rem;line-height:1.6;border-top:1px solid #f3ecd9;">ワードウルフ — スマホ1台でお題配布、3〜10人の定番パーティーゲーム</a>
+  <a href="https://ito.kkpwebninja.com/" style="display:block;padding:0.4rem 0;color:#1565c0;text-decoration:none;font-size:0.92rem;line-height:1.6;border-top:1px solid #f3ecd9;">ito お題と数字の配布 — スマホ1台で数字を並べる協力ゲーム</a>
+  <a href="https://haa.kkpwebninja.com/" style="display:block;padding:0.4rem 0;color:#1565c0;text-decoration:none;font-size:0.92rem;line-height:1.6;border-top:1px solid #f3ecd9;">声と表情で当てるゲーム — 同じ一言を違う気持ちで演じて当て合う</a>
+  <a href="https://kkpwebninja.com/blog/party/nenmatsu-game" style="display:block;padding:0.4rem 0;color:#1565c0;text-decoration:none;font-size:0.92rem;line-height:1.6;border-top:1px solid #f3ecd9;">忘年会・お正月に使えるゲームを人数で選ぶ — 年末の集まり向け早見表</a>
+  <a href="https://bingo-card.kkpwebninja.com/" style="display:block;padding:0.4rem 0;color:#1565c0;text-decoration:none;font-size:0.92rem;line-height:1.6;border-top:1px solid #f3ecd9;">ビンゴカード作成・印刷 — 人数分のカードをA4で</a>
+  <a href="https://kkpwebninja.com/keihin-yosan/" style="display:block;padding:0.4rem 0;color:#1565c0;text-decoration:none;font-size:0.92rem;line-height:1.6;border-top:1px solid #f3ecd9;">ビンゴ景品の予算計算 — 人数と総額で、買う数と1個の値段（web忍者の砦）</a>
+  <a href="https://kkpwebninja.com/blog/party/bingo-keihin" style="display:block;padding:0.4rem 0;color:#1565c0;text-decoration:none;font-size:0.92rem;line-height:1.6;border-top:1px solid #f3ecd9;">ビンゴの景品の予算は？ — 人数別の個数の目安（web忍者の砦）</a>
+  <a href="https://gesture.kkpwebninja.com/" style="display:block;padding:0.4rem 0;color:#1565c0;text-decoration:none;font-size:0.92rem;line-height:1.6;border-top:1px solid #f3ecd9;">ジェスチャーおでこ当て — 言葉を使わずお題を伝える</a>
+  <a href="https://kyoutsu.kkpwebninja.com/" style="display:block;padding:0.4rem 0;color:#1565c0;text-decoration:none;font-size:0.92rem;line-height:1.6;border-top:1px solid #f3ecd9;">共通点探しゲーム — 初対面のアイスブレイクに</a>
+</div>
+
+<!-- WEBNINJA_UNIFIED_FOOTER -->
+<footer style="text-align:center;padding:2rem 1rem 2.5rem;font-size:.875rem;color:#5f6b7a;line-height:2;border-top:1px solid #f0e6d2;margin-top:2.5rem;background:#fffcf7;">
+  <div style="font-weight:800;color:#6e5530;font-size:.875rem;margin-bottom:0.4rem;">web忍者の砦</div>
+  <div class="kkp-anshin">会員登録なし・メールやパスワードの入力欄なし｜<a href="https://privacypolicy.kkpwebninja.com/#nyuryoku" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;display:inline-block;padding:10px 2px;">入力した内容の扱い</a></div>
+  <div>
+    <a href="https://kkpwebninja.com/" target="_blank" rel="noopener" style="color:#6e5530;text-decoration:none;margin:0 0.5rem;">本丸トップ</a>·
+    <a href="https://privacypolicy.kkpwebninja.com/" target="_blank" rel="noopener" style="color:#6e5530;text-decoration:none;margin:0 0.5rem;">プライバシーポリシー</a>·
+    <a href="https://kkpwebninja.com/otoiawase" target="_blank" rel="noopener" style="color:#6e5530;text-decoration:none;margin:0 0.5rem;">お問い合わせ</a>
+  </div>
+  <div style="margin-top:0.5rem;color:#7a6440;">© 2025-2026 web忍者の砦</div>
+</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let saveWarned = false;
+function store(v){
+  try { localStorage.setItem(KEY, JSON.stringify(v)); saveWarned = false; }
+  catch (e) { if (!saveWarned) { saveWarned = true; alert('この端末では途中の状態を保存できません。画面を閉じると最初からになります。'); } }
+}
+function restore(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+function lines(t){ const seen = {}, out = []; t.split('\n').forEach(l => { const s = l.trim(); if (s && !seen[s]) { seen[s] = 1; out.push(s); } }); return out; }
+
+const KEY = 'ninja-kuji-draft-v1';
+/* 状態
+   items, names, rounds, round(1始まり)
+   own: {名前: [候補...]}   taken: {候補: 名前}
+   phase: 'pick'（1人ずつ指名）| 'open'（開票前）| 'lot'（重なりをくじ）| 'roundEnd' | 'end'
+   queue: この回に指名する人  i: いま何人目  picks: {名前: 候補}
+   lots: [{item, who:[...]}]  li: いま何件目のくじ  lotDone: 引いたか  lost: はずれた人  wave: 何回目の指名（1=1位、2=外れ1位…）
+*/
+let st = null;
+let peek = '';   // いまの人が選んでいる候補（決める前・保存しない）
+
+function left(){ return st.items.filter(x => !st.taken[x]); }
+function needPick(){ return st.names.filter(n => st.own[n].length < st.round); }
+
+function startRound(){
+  st.queue = needPick(); st.i = 0; st.picks = {}; st.wave = 1;
+  if (!left().length || !st.queue.length) { st.phase = 'end'; return; }
+  st.phase = 'pick';
+}
+function nextWave(losers){
+  const avail = left();
+  if (!avail.length) { st.phase = st.round < st.rounds ? 'roundEnd' : 'end'; return; }
+  st.queue = losers; st.i = 0; st.picks = {}; st.wave++;
+  st.phase = 'pick';
+  // 残り1つで指名が1人なら、そのまま決める必要はない（くじで決まる）ので普通に指名してもらう
+}
+function openPicks(){
+  const by = {};
+  st.queue.forEach(n => { const it = st.picks[n]; (by[it] = by[it] || []).push(n); });
+  st.lots = []; st.solo = [];
+  Object.keys(by).forEach(it => {
+    if (by[it].length === 1) { st.taken[it] = by[it][0]; st.own[by[it][0]].push(it); st.solo.push(it); }
+    else st.lots.push({ item: it, who: by[it], win: null });
+  });
+  st.li = 0; st.lost = [];
+  st.phase = st.lots.length ? 'lot' : 'after';
+}
+function drawLot(){
+  const L = st.lots[st.li]; if (L.win) return;
+  L.win = L.who[Math.floor(Math.random() * L.who.length)];
+  st.taken[L.item] = L.win; st.own[L.win].push(L.item);
+  L.who.forEach(n => { if (n !== L.win) st.lost.push(n); });
+}
+function afterLots(){
+  if (st.lost.length) { nextWave(st.lost.slice()); return; }
+  st.phase = st.round < st.rounds && left().length ? 'roundEnd' : 'end';
+}
+
+function waveName(){ return st.wave === 1 ? st.round + '巡目の指名' : 'はずれ' + (st.wave - 1 > 1 ? '（' + (st.wave - 1) + '回目）' : '') + 'の指名'; }
+
+function render(msg){
+  const hit = $('hit'), area = $('pickArea'), btn = $('btnMain');
+  area.innerHTML = ''; hit.className = 'hit blank'; hit.textContent = '－';
+  $('btnReset').disabled = !st;
+  if (!st) {
+    $('who').textContent = '候補と名前を入れて「ドラフトを始める」（設定は下）';
+    btn.textContent = 'ドラフトを始める'; btn.disabled = false;
+    $('prog').style.width = '0'; $('count').textContent = '';
+    $('table').innerHTML = '<div class="empty">まだ始まっていません</div>';
+    $('msg').textContent = msg || ''; return;
+  }
+  const total = Math.min(st.items.length, st.names.length * st.rounds);
+  const done = Object.keys(st.taken).length;
+  $('prog').style.width = (total ? done / total * 100 : 0) + '%';
+  $('count').textContent = '（' + done + ' / ' + total + '）';
+
+  if (st.phase === 'pick') {
+    const n = st.queue[st.i];
+    if (st.handed) {
+      $('who').textContent = waveName() + '｜' + n + ' さん（ほかの人は見ないで）';
+      hit.textContent = peek ? peek : '候補を1つ選ぶ';
+      hit.className = peek ? 'hit small' : 'hit blank';
+      const box = document.createElement('div'); box.className = 'nums';
+      left().forEach(it => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'numchip' + (peek === it ? ' on' : ''); b.textContent = it;
+        b.onclick = () => { peek = it; render(); };
+        box.appendChild(b);
+      });
+      area.appendChild(box);
+      btn.textContent = 'これで指名して伏せる'; btn.disabled = !peek;
+    } else {
+      $('who').textContent = waveName() + '（' + (st.i + 1) + ' / ' + st.queue.length + '人目）';
+      hit.textContent = n + ' さんの番'; hit.className = 'hit small';
+      btn.textContent = n + ' さんが見る'; btn.disabled = false;
+    }
+  } else if (st.phase === 'open') {
+    $('who').textContent = '全員の指名がそろいました';
+    hit.textContent = '開票'; hit.className = 'hit small';
+    btn.textContent = '指名を発表する'; btn.disabled = false;
+  } else if (st.phase === 'lot' || st.phase === 'after') {
+    const ul = document.createElement('div'); ul.className = 'list'; ul.style.textAlign = 'left';
+    st.queue.forEach(n => {
+      const it = st.picks[n];
+      const L = (st.lots || []).find(x => x.item === it);
+      const tag = !L ? '<b class="ok">決定</b>' : (L.win ? (L.win === n ? '<b class="ok">くじで決定</b>' : '<b class="ng">はずれ</b>') : '<b class="wait">重なり・くじ</b>');
+      const d = document.createElement('div'); d.className = 'item';
+      d.innerHTML = '<span class="t">' + esc(n) + '　→　' + esc(it) + '</span>' + tag;
+      ul.appendChild(d);
+    });
+    area.appendChild(ul);
+    if (st.phase === 'lot') {
+      const L = st.lots[st.li];
+      $('who').textContent = '「' + L.item + '」は ' + L.who.length + '人が指名（' + L.who.join('・') + '）';
+      if (L.win) {
+        hit.textContent = L.win + ' さんが獲得'; hit.className = 'hit small';
+        btn.textContent = st.li + 1 < st.lots.length ? '次のくじへ' : '次へ';
+      } else {
+        hit.textContent = '抽選'; hit.className = 'hit small';
+        btn.textContent = 'くじを引く';
+      }
+      btn.disabled = false;
+    } else {
+      $('who').textContent = st.lost && st.lost.length ? 'はずれた人は、残りの候補から指名し直します' : 'この巡はみんな決まりました';
+      hit.textContent = st.lost && st.lost.length ? 'はずれ ' + st.lost.length + '人' : '決定';
+      hit.className = 'hit small';
+      btn.textContent = st.lost && st.lost.length ? 'はずれた人の指名へ' : '次へ'; btn.disabled = false;
+    }
+  } else if (st.phase === 'roundEnd') {
+    $('who').textContent = st.round + '巡目が終わりました';
+    hit.textContent = '次は' + (st.round + 1) + '巡目'; hit.className = 'hit small';
+    btn.textContent = (st.round + 1) + '巡目を始める'; btn.disabled = false;
+  } else {
+    $('who').textContent = 'ドラフト終了';
+    hit.textContent = 'おつかれさまでした'; hit.className = 'hit small';
+    btn.textContent = '結果を見る'; btn.disabled = false;
+  }
+  renderTable();
+  $('msg').textContent = msg || '';
+}
+function renderTable(){
+  const box = $('table'); box.innerHTML = '';
+  const wrap = document.createElement('div'); wrap.className = 'list';
+  st.names.forEach(n => {
+    const d = document.createElement('div'); d.className = 'item';
+    d.innerHTML = '<span class="t"><b>' + esc(n) + '</b>　' + (st.own[n].length ? st.own[n].map(esc).join('、') : '<span style="color:var(--ink-soft)">まだなし</span>') + '</span>';
+    wrap.appendChild(d);
+  });
+  box.appendChild(wrap);
+  const rest = left();
+  if (rest.length && st.phase === 'end') {
+    const p = document.createElement('p'); p.className = 'note';
+    p.textContent = '残った候補：' + rest.join('、'); box.appendChild(p);
+  }
+}
+
+let lastTap = 0;
+$('btnMain').onclick = () => {
+  if (Date.now() - lastTap < 500) return; lastTap = Date.now();
+  if (!st) { $('btnStart').click(); return; }
+  if (st.phase === 'pick') {
+    if (!st.handed) { st.handed = true; peek = ''; render(); return; }
+    if (!peek) return;
+    st.picks[st.queue[st.i]] = peek; peek = ''; st.handed = false; st.i++;
+    if (st.i >= st.queue.length) st.phase = 'open';
+    store(st); render(); return;
+  }
+  if (st.phase === 'open') { openPicks(); store(st); render(); if (window.gtag) gtag('event', 'draft_open', { wave: st.wave }); return; }
+  if (st.phase === 'lot') {
+    const L = st.lots[st.li];
+    if (!L.win) { drawLot(); store(st); render(); if (window.KKit) { $('hit').classList.add('k-reveal-fuda'); KKit.reveal($('hit')); } return; }
+    st.li++; if (st.li >= st.lots.length) st.phase = 'after'; store(st); render(); return;
+  }
+  if (st.phase === 'after') { afterLots(); store(st); render(); return; }
+  if (st.phase === 'roundEnd') { st.round++; startRound(); store(st); render(st.round + '巡目です。'); return; }
+  if (st.phase === 'end') { if (window.gtag) gtag('event', 'draft_end'); $('table').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+};
+function fillRounds(){
+  const it = lines($('items').value).length, nm = lines($('names').value).length;
+  const max = Math.max(1, Math.min(10, nm ? Math.floor(it / nm) || 1 : 3));
+  const cur = parseInt($('rounds').value, 10) || max;   // 初めは全部配り切る巡の数
+  $('rounds').innerHTML = '';
+  for (let r = 1; r <= max; r++) { const o = document.createElement('option'); o.value = r; o.textContent = r + 'つ（' + r + '巡）'; $('rounds').appendChild(o); }
+  $('rounds').value = Math.min(cur, max);
+}
+$('items').oninput = $('names').oninput = fillRounds;
+$('btnStart').onclick = () => {
+  const items = lines($('items').value), names = lines($('names').value);
+  if (names.length < 2) { render('参加する人を2人以上入れてください。'); $('names').focus(); return; }
+  if (items.length < 2) { render('候補を2つ以上入れてください。'); $('items').focus(); return; }
+  const rounds = Math.max(1, parseInt($('rounds').value, 10) || 1);
+  const own = {}; names.forEach(n => own[n] = []);
+  st = { items, names, rounds, round: 1, own, taken: {} };
+  startRound(); store(st);
+  render(names.length + '人で' + rounds + '巡のドラフトです。' + st.queue[0] + ' さんからどうぞ。');
+  if (window.gtag) gtag('event', 'draft_start', { people: names.length, items: items.length });
+  document.querySelector('.draw').scrollIntoView({ block: 'center' });
+};
+$('btnReset').onclick = () => {
+  if (!confirm('指名の結果を消して、最初からやり直します。よろしいですか。')) return;
+  const keep = st; st = null; localStorage.removeItem(KEY);
+  if (keep) { $('items').value = keep.items.join('\n'); $('names').value = keep.names.join('\n'); }
+  render('候補と名前はそのまま残しています。');
+};
+
+st = restore();
+if (st && st.names && st.own) {
+  $('items').value = st.items.join('\n'); $('names').value = st.names.join('\n'); fillRounds(); $('rounds').value = st.rounds;
+  st.handed = false;
+  render('前回の続きです。');
+} else {
+  st = null;
+  $('items').value = '大根\nたまご\nはんぺん\nちくわ\n牛すじ\n餅巾着';
+  $('names').value = '1人目\n2人目\n3人目';
+  fillRounds(); render();
+}
+</script>
+<script src="/af-track.js" defer></script>
+</body>
+</html>
