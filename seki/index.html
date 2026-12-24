@@ -54,6 +54,30 @@
   },
   {
    "@type": "Question",
+   "name": "学校の席替えに使えますか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "使えます。席の形で「教室」を選ぶと、黒板に向かって机が並んだ座席表になります。横の列の数と、使わない席を決められます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "目が悪い人を前の席にできますか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "できます。「教室」を選んで名前を入れると、前の席にする人を選べます。その人の席は前から2列目までの中で決まり、座席表に印は出ません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "隣どうしにしない2人を決められますか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "決められます。「教室」で名前を入れると、隣にしない2人の組を足せます。左右と前後で隣り合わない席になります。条件が多すぎて並べられないときは、始める前にお知らせします。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "名前を入れないと使えませんか",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -104,7 +128,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
 <!-- 筆と太字はこのページで使う字だけ（python3 ~/test/kkp-kit/fonttext.py index.html --extra "の席どうぞ全員引き終わりました"） -->
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=RocknRoll+One&display=swap&text=-0123456789%40_abeijknoptw%C2%A9%C2%B7%E2%80%94%E3%80%81%E3%80%82%E3%80%8C%E3%80%8D%E3%80%9C%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8A%E3%81%8B%E3%81%8C%E3%81%8D%E3%81%8F%E3%81%91%E3%81%93%E3%81%95%E3%81%97%E3%81%98%E3%81%99%E3%81%9A%E3%81%9B%E3%81%9C%E3%81%9D%E3%81%9E%E3%81%9F%E3%81%A0%E3%81%A1%E3%81%A3%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%A9%E3%81%AA%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B0%E3%81%B2%E3%81%B3%E3%81%B6%E3%81%B8%E3%81%B9%E3%81%BB%E3%81%BE%E3%81%BF%E3%82%81%E3%82%82%E3%82%84%E3%82%88%E3%82%89%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%8F%E3%82%92%E3%82%93%E3%82%A2%E3%82%A3%E3%82%A4%E3%82%A6%E3%82%AA%E3%82%B2%E3%82%B3%E3%82%B4%E3%82%B5%E3%82%B6%E3%82%B7%E3%82%B8%E3%82%B9%E3%82%BC%E3%83%80%E3%83%81%E3%83%83%E3%83%84%E3%83%86%E3%83%88%E3%83%89%E3%83%90%E3%83%91%E3%83%93%E3%83%95%E3%83%96%E3%83%97%E3%83%9A%E3%83%9B%E3%83%9D%E3%83%9E%E3%83%A0%E3%83%A9%E3%83%AA%E3%83%AB%E3%83%AC%E3%83%AD%E3%83%AF%E3%83%B3%E3%83%BB%E3%83%BC%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%B8%A6%E4%B8%AD%E4%B8%B8%E4%BA%8B%E4%BA%8C%E4%BA%A4%E4%BA%BA%E4%BC%9A%E4%BD%95%E4%BD%BF%E4%BF%9D%E5%85%A5%E5%85%A8%E5%86%85%E5%87%BA%E5%88%86%E5%88%97%E5%88%9D%E5%89%8D%E5%8A%9B%E5%8B%95%E5%8D%94%E5%8F%96%E5%8F%A3%E5%8F%B0%E5%8F%B7%E5%90%88%E5%90%8C%E5%90%8D%E5%90%91%E5%91%8A%E5%93%A1%E5%95%8F%E5%9B%9E%E5%9D%87%E5%9F%8B%E5%A3%B0%E5%A4%89%E5%A4%96%E5%A5%A5%E5%A7%8B%E5%AD%97%E5%AD%98%E5%AE%9A%E5%AE%A4%E5%B8%83%E5%B8%AD%E5%B9%B4%E5%B9%B9%E5%BA%83%E5%BA%97%E5%BA%A6%E5%BA%A7%E5%BC%95%E5%BD%93%E5%BD%A2%E5%BE%8C%E5%BF%8D%E5%BF%98%E6%83%85%E6%87%87%E6%89%8B%E6%8A%BC%E6%8A%BD%E6%8C%81%E6%8F%9B%E6%95%99%E6%95%B0%E6%96%99%E6%96%B9%E6%97%A9%E6%9B%B8%E6%9B%BF%E6%9C%80%E6%9C%88%E6%9C%AB%E6%9C%AC%E6%9D%A5%E6%9E%9C%E6%A1%88%E6%A8%AA%E6%AC%84%E6%AC%A1%E6%AD%A3%E6%AE%8B%E6%AE%B5%E6%B0%97%E6%B1%BA%E6%B6%88%E6%B7%B7%E6%B8%88%E6%B8%A1%E6%BC%94%E7%84%A1%E7%8F%AD%E7%94%BB%E7%95%AA%E7%99%BB%E7%9B%AE%E7%9B%B4%E7%9B%B8%E7%A0%A6%E7%A7%BB%E7%AB%AF%E7%AD%89%E7%B5%82%E7%B5%90%E7%B6%9A%E7%B9%B0%E8%80%85%E8%87%AA%E8%A1%8C%E8%A1%93%E8%A1%A8%E8%A4%87%E8%A6%81%E8%A6%8B%E8%A6%AA%E8%A8%80%E8%AA%B0%E8%B3%AA%E8%BF%91%E8%BF%94%E9%80%81%E9%80%94%E9%80%B2%E9%81%95%E9%81%B8%E9%85%8D%E9%87%8D%E9%8C%B2%E9%96%89%E9%96%8B%E9%9B%86%E9%9D%A2%E9%A0%86%E9%A1%8C%E9%A3%B2%EF%BC%88%EF%BC%89%EF%BC%8D%EF%BD%9C" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=RocknRoll+One&display=swap&text=-0123456789AEPRabceilmnotwxz%C2%A9%C2%B7%E2%80%94%E2%88%92%E3%80%81%E3%80%82%E3%80%8C%E3%80%8D%E3%80%9C%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8A%E3%81%8B%E3%81%8C%E3%81%8D%E3%81%8E%E3%81%8F%E3%81%91%E3%81%93%E3%81%94%E3%81%95%E3%81%97%E3%81%98%E3%81%99%E3%81%9A%E3%81%9B%E3%81%9C%E3%81%9D%E3%81%9E%E3%81%9F%E3%81%A0%E3%81%A1%E3%81%A3%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%A9%E3%81%AA%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B0%E3%81%B2%E3%81%B3%E3%81%B5%E3%81%B6%E3%81%B8%E3%81%B9%E3%81%BB%E3%81%BE%E3%81%BF%E3%82%80%E3%82%81%E3%82%82%E3%82%84%E3%82%88%E3%82%89%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%8F%E3%82%92%E3%82%93%E3%82%A2%E3%82%A3%E3%82%A4%E3%82%A6%E3%82%A7%E3%82%AA%E3%82%AB%E3%82%AF%E3%82%B2%E3%82%B3%E3%82%B4%E3%82%B5%E3%82%B6%E3%82%B7%E3%82%B8%E3%82%B9%E3%82%BC%E3%83%80%E3%83%81%E3%83%83%E3%83%84%E3%83%86%E3%83%88%E3%83%89%E3%83%8D%E3%83%90%E3%83%91%E3%83%93%E3%83%95%E3%83%96%E3%83%97%E3%83%9A%E3%83%9B%E3%83%9D%E3%83%9E%E3%83%A0%E3%83%A1%E3%83%A3%E3%83%A9%E3%83%AA%E3%83%AB%E3%83%AC%E3%83%AD%E3%83%AF%E3%83%B3%E3%83%BB%E3%83%BC%E4%B8%80%E4%B8%88%E4%B8%8A%E4%B8%8B%E4%B8%A6%E4%B8%AD%E4%B8%B8%E4%B8%BB%E4%BA%88%E4%BA%8B%E4%BA%8C%E4%BA%A4%E4%BA%BA%E4%BB%98%E4%BB%B6%E4%BC%9A%E4%BC%9D%E4%BD%95%E4%BD%9C%E4%BD%BF%E4%BF%9D%E5%80%8B%E5%80%A4%E5%85%88%E5%85%A5%E5%85%A8%E5%85%B1%E5%86%85%E5%87%BA%E5%88%86%E5%88%97%E5%88%9D%E5%88%A5%E5%88%B7%E5%89%8D%E5%8A%9B%E5%8B%95%E5%8C%97%E5%8D%93%E5%8D%94%E5%8D%B0%E5%8F%96%E5%8F%A3%E5%8F%B0%E5%8F%B3%E5%8F%B7%E5%90%88%E5%90%8C%E5%90%8D%E5%90%91%E5%93%81%E5%93%A1%E5%95%8F%E5%9B%9E%E5%9D%87%E5%A0%B4%E5%A3%B0%E5%A4%89%E5%A4%96%E5%A4%9A%E5%A4%A7%E5%A4%A9%E5%A4%AB%E5%A5%A5%E5%A7%8B%E5%AD%90%E5%AD%97%E5%AD%98%E5%AD%A6%E5%AE%89%E5%AE%9A%E5%AE%A4%E5%AE%B9%E5%AF%BE%E5%B0%91%E5%B1%8A%E5%B7%A6%E5%B8%83%E5%B8%AD%E5%B9%B4%E5%B9%B8%E5%B9%B9%E5%BA%97%E5%BA%A6%E5%BA%A7%E5%BC%95%E5%BD%93%E5%BD%A2%E5%BE%8C%E5%BE%92%E5%BF%8D%E5%BF%98%E6%82%AA%E6%83%85%E6%85%AE%E6%88%90%E6%88%BB%E6%89%80%E6%89%8B%E6%89%B1%E6%8A%BC%E6%8A%BD%E6%8C%81%E6%8C%87%E6%8E%A2%E6%8F%9B%E6%95%99%E6%95%B0%E6%96%99%E6%96%B0%E6%96%B9%E6%97%A5%E6%97%A9%E6%99%82%E6%99%AF%E6%9B%BF%E6%9C%80%E6%9C%88%E6%9C%AB%E6%9C%AC%E6%9C%BA%E6%9D%A1%E6%9D%A5%E6%9D%BF%E6%9E%9C%E6%A0%A1%E6%A5%BD%E6%A8%AA%E6%AC%84%E6%AC%A1%E6%AD%A3%E6%AE%8B%E6%AE%B5%E6%B0%97%E6%B1%BA%E6%B5%B7%E6%B6%88%E6%B7%B7%E6%B8%88%E6%B8%A1%E6%BC%94%E7%82%B9%E7%84%A1%E7%89%A9%E7%8E%89%E7%8F%AD%E7%94%9F%E7%94%A8%E7%94%B1%E7%94%B3%E7%94%BB%E7%95%AA%E7%99%BB%E7%9B%AE%E7%9B%B4%E7%9B%B8%E7%9F%A5%E7%A0%A6%E7%A9%BA%E7%AB%AF%E7%AD%89%E7%AE%97%E7%B4%99%E7%B5%82%E7%B5%84%E7%B5%90%E7%B6%9A%E7%B7%8F%E7%B7%9A%E7%B8%A6%E7%BD%AE%E8%80%85%E8%87%AA%E8%91%89%E8%A1%8C%E8%A1%93%E8%A1%A8%E8%A4%87%E8%A6%81%E8%A6%8B%E8%A8%80%E8%A8%88%E8%AA%B0%E8%B2%B7%E8%B3%93%E8%B3%AA%E8%B6%B3%E8%BE%BC%E8%BF%91%E9%80%81%E9%80%94%E9%80%9A%E9%80%B2%E9%81%93%E9%81%95%E9%81%B8%E9%85%8D%E9%87%8D%E9%8C%B2%E9%96%89%E9%96%8B%E9%96%93%E9%9A%A3%E9%9B%86%E9%9D%A2%E9%A0%86%E9%A1%8C%E9%A1%8D%E9%A3%B2%E9%BB%92%EF%BC%88%EF%BC%89%EF%BC%8B%EF%BC%8D%EF%BC%8F%EF%BC%9A%EF%BC%9F%EF%BD%9C" rel="stylesheet">
 <!-- 共通部品 D4（kkp-kit を kit/ にコピーしたもの。中は手で直さず kkp-kit 側で直して sync.sh） -->
 <link rel="stylesheet" href="/kit/kit.css?v=f72513b">
 <script src="/kit/kit.js?v=f72513b" defer></script>
@@ -175,6 +199,30 @@ label.f{display:block;font-size:14px;font-weight:800;margin:10px 0 4px}
 .shape{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
 .shape button{font:inherit;font-size:15px;font-weight:700;min-height:48px;border:2px solid var(--k-sumi,#333);border-radius:var(--k-r,10px);background:#fff;color:var(--k-sumi,#333);cursor:pointer}
 .shape button[aria-pressed="true"]{background:var(--k-shu,#c8452c);border-color:var(--k-shu,#c8452c);color:#fff}
+.shape button[data-shape="room"]{grid-column:1/-1}
+/* 2026-12-25 教室の机の並び */
+.board{margin:0 0 8px;padding:8px 4px;border-radius:6px;background:#2f5d4a;color:#fff;font-size:14px;font-weight:700;text-align:center;letter-spacing:.1em}
+.seat.off{visibility:hidden}
+.seats.edit .seat{cursor:pointer}
+.seats.edit .seat.off{visibility:visible;background:repeating-linear-gradient(45deg,#eee 0 6px,#fff 6px 12px)}
+button.seat{font:inherit;color:inherit;width:100%}
+.pair-row{display:grid;grid-template-columns:1fr auto 1fr 44px;gap:6px;align-items:center;margin:0 0 6px;font-size:14px}
+.pair-row select{font:inherit;font-size:16px;min-height:44px;min-width:0;width:100%;padding:0 6px}
+.pair-row button{font:inherit;font-size:18px;min-height:44px;border:1.5px solid var(--k-line-soft,#ccc);border-radius:var(--k-r,10px);background:#fff;cursor:pointer}
+#boardBottom{margin:8px 0 0}
+#frontPicks{justify-content:flex-start}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.tools .wide{grid-column:1/-1}
+.pic{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;margin:0 0 12px}
+@media print{
+  body{background:#fff!important}
+  body>*:not(main),main>*:not(#chartCard),#chartCard>*:not(#chart),#chart .note,#chart .tools{display:none!important}
+  main{max-width:none;padding:0}
+  .card{border:0;box-shadow:none;background:none;padding:0}
+  .seat{min-height:64px;break-inside:avoid;background:#fff!important}
+  .seat span{font-size:16px}
+  .board{background:#fff;color:#000;border:1.5px solid #000}
+}
 .tbl-row{display:grid;grid-template-columns:4em 1fr 1.5em 44px;gap:6px;align-items:center;margin:0 0 6px;font-weight:700}
 .tbl-row input{font:inherit;font-size:16px;min-height:44px;padding:0 8px;border:2px solid var(--k-sumi,#333);border-radius:var(--k-r,10px);background:#fff;width:100%;box-sizing:border-box}
 .tbl-row button{font:inherit;font-size:18px;min-height:44px;border:1.5px solid var(--k-line-soft,#ccc);border-radius:var(--k-r,10px);background:#fff;cursor:pointer}
@@ -334,6 +382,7 @@ details>summary{color:var(--k-sumi);text-decoration:underline;text-decoration-co
     <div class="shape" role="group" aria-label="席の形">
       <button type="button" data-shape="one" aria-pressed="true">テーブル1つ</button>
       <button type="button" data-shape="multi" aria-pressed="false">テーブルがいくつか</button>
+      <button type="button" data-shape="room" aria-pressed="false">教室（黒板に向かって机が並ぶ）</button>
     </div>
     <div id="oneWrap">
     <button class="k-btn k-btn-sub" id="btnSeatOpt" type="button" style="width:100%" aria-expanded="false">席の数・並びを変える（空席を作るとき）</button>
@@ -355,6 +404,26 @@ details>summary{color:var(--k-sumi);text-decoration:underline;text-decoration-co
       <div id="tblRows"></div>
       <button class="k-btn k-btn-sub" id="btnTblAdd" type="button" style="width:100%">＋ テーブルを足す（20卓まで）</button>
       <p class="note">席の番号は上座のテーブルから1番、続けてテーブルの順に付きます。人数がテーブルごとに違っても大丈夫です。</p>
+    </div>
+    <div id="roomWrap" class="hide">
+      <label class="f" for="rcols">横に何列ならべますか</label>
+      <div class="stepper">
+        <button type="button" id="rcMinus" aria-label="1列減らす">−</button>
+        <input type="number" id="rcols" min="1" max="10" value="6" inputmode="numeric">
+        <span class="unit">列</span>
+        <button type="button" id="rcPlus" aria-label="1列増やす">＋</button>
+      </div>
+      <p class="note">縦の数は人数に合わせて決まります。机のない場所は、下の座席表の席を押すと「使わない席」になります。</p>
+      <div id="roomRules" class="hide">
+        <b class="f" style="display:block;margin-top:12px">前の席にする人（なくてもよい）</b>
+        <p class="note" style="margin:0 0 6px">黒板が見えにくい人など。名前を押すと、前から2列目までの席になります。座席表に印は出ません。</p>
+        <div class="picks" id="frontPicks" role="group" aria-label="前の席にする人"></div>
+        <b class="f" style="display:block;margin-top:12px">隣どうしにしない2人（なくてもよい）</b>
+        <div id="pairRows"></div>
+        <button class="k-btn k-btn-sub" id="btnPairAdd" type="button" style="width:100%">＋ 隣にしない2人を足す</button>
+        <p class="note">左右と前後で隣り合わないように決めます。</p>
+      </div>
+      <p class="note" id="roomNeedNames">前の席にする人や、隣にしない2人を決めるときは、上の「名前を入れる」に印を付けてください。</p>
     </div>
     <p class="note setup-msg" id="setupMsg" role="alert"></p>
     <button class="k-btn k-btn-main d4-wide" id="btnStart" type="button" style="margin-top:10px">この人数で始める</button>
@@ -384,14 +453,21 @@ details>summary{color:var(--k-sumi);text-decoration:underline;text-decoration-co
   <section class="card" id="chartCard">
     <div id="chart">
     <h2>座席表 <span id="count" style="color:var(--ink-soft);font-size:14px"></span></h2>
-    <p class="note" style="margin:0 0 6px">上が奥（上座）です。名前の入った席が決まった席、点線の席はまだ決まっていません。</p>
+    <p class="note" id="chartNote" style="margin:0 0 6px">上が奥（上座）です。名前の入った席が決まった席、点線の席はまだ決まっていません。</p>
+    <div class="board hide" id="boardTop">黒板</div>
     <div class="seats" id="seats"></div>
+    <div class="board hide" id="boardBottom">黒板</div>
+    <div class="tools hide" id="tools">
+      <button class="k-btn k-btn-sub wide hide" id="btnFlip" type="button" aria-pressed="false">先生から見た向きにする</button>
+      <button class="k-btn k-btn-sub" id="btnPrint" type="button">印刷する</button>
+      <button class="k-btn k-btn-sub" id="btnCsv" type="button">Excel用に保存</button>
+    </div>
     </div>
 
     <div class="howto">
       <b>使い方</b>
       <ol>
-        <li>人数と席の形（テーブル1つ／いくつか）を決めて「この人数で始める」を押す</li>
+        <li>人数と席の形（テーブル1つ／いくつか／教室）を決めて「この人数で始める」を押す</li>
         <li>スマホを1人目に渡して「引く」を押してもらう</li>
         <li>席番号を見たら「次の人へ」を押し、次の人に回す（「残りの全員をまとめて決める」なら1回で全員ぶん決まります）</li>
       </ol>
@@ -411,18 +487,35 @@ details>summary{color:var(--k-sumi);text-decoration:underline;text-decoration-co
   </aside>
 
   <section class="read">
-    <h2><span class="k-hd">忘年会・飲み会での使い方</span></h2>
+    <h2><span class="k-hd">新年会・忘年会・飲み会での使い方</span></h2>
+    <img class="pic" src="/seki/img/nomikai.webp" width="1200" height="675" alt="居酒屋の入口で、女の子が来た人にスマホを差し出して席のくじを引いてもらっている" loading="lazy">
     <ul>
       <li><b>席の形を合わせる</b>　お店の席数と、1列に並ぶ数を入れます。座席表の上の段が奥（上座）です。</li>
       <li><b>入口で回す</b>　来た人から引いてもらい、出た番号の席に座ります。</li>
       <li><b>名前を入れておくと</b>　最後に座席表を見せれば、誰がどこかひと目で分かります。</li>
     </ul>
 
+    <h2 id="kyoshitsu"><span class="k-hd">教室の席替えでの使い方</span></h2>
+    <img class="pic" src="/seki/img/kyoshitsu.webp" width="1200" height="675" alt="教室で、女の子が持つくじの箱から子どもたちが席替えのくじを引いている" loading="lazy">
+    <ul>
+      <li><b>席の形は「教室」</b>　人数と横の列を入れると、黒板に向かって机が並びます。机のない場所は、座席表の席を押して外します。</li>
+      <li><b>配慮がいる席は先に</b>　前の席にする人と、隣どうしにしない2人を決めておけます。残りの席はくじで決まります。</li>
+      <li><b>決め方は2つ</b>　1人ずつ引けば、子どもたちが楽しめます。時間がない日は「残りの全員をまとめて決める」で一度に決まります。</li>
+      <li><b>決まったら印刷</b>　教卓に置く紙は「先生から見た向き」に変えてから印刷すると、見たままの左右になります。</li>
+      <li><b>次の席替えも名前はそのまま</b>　「最初から」を押すと、同じ名前で引き直せます。</li>
+    </ul>
+    <p><a href="#setupCard" id="goRoom">教室の形で始める</a></p>
     <h2><span class="k-hd">よくある質問</span></h2>
     <h3>同じ席が2回出ることはありますか</h3>
     <p>ありません。「この人数で始める」を押したときに席番号をまとめて混ぜ、引くたびにそこから1つずつ取り出します。一度出た席は残りから無くなります。</p>
     <h3>上座はどこですか</h3>
     <p>座席表の上の段が奥（上座）です。お店の席の形に合わせて「1列に並ぶ席の数」を変えると、座席表がテーブルの並びに近くなります。</p>
+    <h3>学校の席替えに使えますか</h3>
+    <p>使えます。席の形で「教室」を選ぶと、黒板に向かって机が並んだ座席表になります。横の列の数と、使わない席を決められます。</p>
+    <h3>目が悪い人を前の席にできますか</h3>
+    <p>できます。「教室」を選んで名前を入れると、前の席にする人を選べます。その人の席は前から2列目までの中で決まり、座席表に印は出ません。</p>
+    <h3>隣どうしにしない2人を決められますか</h3>
+    <p>決められます。「教室」で名前を入れると、隣にしない2人の組を足せます。左右と前後で隣り合わない席になります。条件が多すぎて並べられないときは、始める前にお知らせします。</p>
     <h3>名前を入れないと使えませんか</h3>
     <p>名前なしでも使えます。人数だけ決めれば、番号で引けます。名前を入れると、来た人から自分の名前を選んで引けます（順番は自由）。座席表に名前が出ます。</p>
     <h3>何席まで使えますか</h3>
@@ -555,10 +648,19 @@ function renderPicks(){
     box.appendChild(b);
   }
 }
+/* 教室で条件があるときは、始めるときに全員の席を条件に合わせて混ぜてある（st.plan）。引いた人にはその席を渡す */
+function takeSeat(who){
+  const plan = st.plan;
+  if (!plan) return st.pool.pop();
+  let v = who !== '__anon' && plan[who];
+  if (!v) { const kept = {}; leftNames().forEach(n => { kept[plan[n]] = 1; }); v = st.pool.filter(x => !kept[x]).pop(); }
+  st.pool.splice(st.pool.indexOf(v), 1);
+  return v;
+}
 function drawOne(){
   if (!st || !remaining() || shown) return;
   if (st.names.length && !pick) return;
-  const r = { w: whoNext(), v: st.pool.pop() }; if (pick === '__anon') r.anon = true;
+  const r = { w: whoNext(), v: takeSeat(pick) }; if (pick === '__anon') r.anon = true;
   st.done.push(r);
   shown = true;
   store(KEY, st);
@@ -602,7 +704,7 @@ function render(msg){
   const sc = $('setupCard'), dc = $('drawCard');
   if (st && !editing) { if (sc.previousElementSibling !== dc) sc.parentNode.insertBefore(dc, sc); }
   else if (dc.previousElementSibling !== sc) sc.parentNode.insertBefore(sc, dc);
-  if (!st) { idle(msg); renderPicks(); preview(); return; }
+  if (!st) { $('tools').classList.add('hide'); idle(msg); renderPicks(); preview(); return; }
   // 形を変えている間は引けないようにする（古い席で引いてしまわないように）
   $('drawCard').classList.toggle('hide', editing);
   if (!editing) $('setupMsg').textContent = '';
@@ -622,11 +724,20 @@ function render(msg){
   }
   setButtons();
   renderPicks();
-  drawSeats(total(), st.cols, st.done, st.tables);
+  drawSeats(st.room ? st.room.n : total(), st.cols, st.done, st.tables, st.room);
+  $('tools').classList.toggle('hide', editing);
+  $('btnFlip').classList.toggle('hide', !st.room);
   $('msg').textContent = msg || (st.names.length && !shown ? '' : shown ? '見たら「次の人へ」を押して、スマホを次の人に渡してください。' : (left ? 'スマホを渡して「引く」を押してもらいます。' : ''));
 }
 /* 座席表。決まった席は名前（先に決めた席には「指定」）、まだの席は点線で番号だけ */
-function drawSeats(n, cols, rows, tables){
+let flip = false;   // 先生から見た向き（黒板を下・左右も逆）
+function drawSeats(n, cols, rows, tables, room){
+  $('boardTop').classList.toggle('hide', !room || flip);
+  $('boardBottom').classList.toggle('hide', !room || !flip);
+  $('seats').classList.toggle('edit', !!room && (!st || editing));
+  $('chartNote').textContent = room
+    ? (!st || editing ? '上が黒板です。机のない場所は、席を押すと外せます。もう一度押すと戻ります。' : (flip ? '先生から見た向きです。下が黒板です。' : '上が黒板です。') + '点線の席はまだ決まっていません。')
+    : '上が奥（上座）です。名前の入った席が決まった席、点線の席はまだ決まっていません。';
   const taken = {};
   rows.forEach(r => { taken[r.v] = r; });
   const box = $('seats');
@@ -656,6 +767,28 @@ function drawSeats(n, cols, rows, tables){
       }
       box.appendChild(t);
     });
+    return;
+  }
+  if (room) {
+    // 教室。机の列の数は変えない（せまい画面では字を小さく）。番号は使う席だけに、前の左から付ける
+    box.style.display = '';
+    box.style.gridTemplateColumns = 'repeat(' + cols + ',minmax(0,1fr))';
+    const off = {}; room.off.forEach(p => { off[p] = 1; });
+    const cells = []; let v = 0;
+    for (let p = 1; p <= room.rows * cols; p++) {
+      let c;
+      if (off[p]) { c = document.createElement('div'); c.className = 'seat off'; }
+      else { v++; if (v > n) { c = document.createElement('div'); c.className = 'seat off'; } else c = seatCell(v, taken[v]); }
+      if ((!st || editing) && (off[p] || v <= n)) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = c.className; b.innerHTML = c.innerHTML;
+        b.setAttribute('aria-pressed', off[p] ? 'true' : 'false');
+        b.setAttribute('aria-label', off[p] ? '使わない席。押すと戻す' : v + '番の席。押すと使わない席にする');
+        b.onclick = () => { roomOff = off[p] ? roomOff.filter(x => x !== p) : roomOff.concat(p); renderFix(); preview(); };
+        c = b;
+      }
+      cells.push(c);
+    }
+    (flip && st && !editing ? cells.reverse() : cells).forEach(c => box.appendChild(c));
     return;
   }
   const c = fitCols(cols);
@@ -691,6 +824,72 @@ function seatCell(i, r){
     return c;
   }
 }
+/* 教室。roomOff は使わない場所（前の左から数えた位置）、frontDraft は前の席にする人、pairDraft は隣にしない2人 */
+let roomOff = [], frontDraft = [], pairDraft = [];
+function rcolsValue(){ return Math.max(1, Math.min(10, parseInt($('rcols').value, 10) || 0)); }
+/* 人数ぶんの席が入るまで縦を伸ばす。最後の列は人数ちょうどで止める */
+function roomOf(people){
+  const c = rcolsValue();
+  let rows = 0, seats = 0;
+  while (seats < people && rows < 200) { rows++; for (let p = (rows - 1) * c + 1; p <= rows * c; p++) if (roomOff.indexOf(p) < 0) seats++; }
+  return { n: people, rows: rows, off: roomOff.filter(p => p <= rows * c) };
+}
+/* 席番号 → [縦, 横] */
+function roomPos(room, cols){
+  const off = {}; room.off.forEach(p => { off[p] = 1; });
+  const pos = {}; let v = 0;
+  for (let p = 1; p <= room.rows * cols && v < room.n; p++) if (!off[p]) pos[++v] = [Math.floor((p - 1) / cols), (p - 1) % cols];
+  return pos;
+}
+/* 条件に合う並びを、混ぜ直しながら探す。見つからなければ null */
+function makePlan(names, room, cols, fixed, front, pairs){
+  const pos = roomPos(room, cols), used = {}, base = {};
+  fixed.forEach(f => { used[f.v] = 1; base[f.w] = f.v; });
+  const free = Object.keys(pos).map(Number).filter(v => !used[v]);
+  const F = front.filter(n => !base[n]), R = names.filter(n => !base[n] && F.indexOf(n) < 0);
+  const near = (a, b) => Math.abs(pos[a][0] - pos[b][0]) + Math.abs(pos[a][1] - pos[b][1]) === 1;
+  const foes = {}; pairs.forEach(p => { (foes[p[0]] = foes[p[0]] || []).push(p[1]); (foes[p[1]] = foes[p[1]] || []).push(p[0]); });
+  for (let t = 0; t < 400; t++) {
+    const plan = Object.assign({}, base), seats = shuffle(free.slice());
+    // 前の席の人→隣にしない相手がいる人→残りの順に置く
+    const order = shuffle(F.slice()).concat(shuffle(R.filter(n => foes[n])), shuffle(R.filter(n => !foes[n])));
+    let ok = true;
+    for (const n of order) {
+      const i = seats.findIndex(v => (F.indexOf(n) < 0 || pos[v][0] < 2) && (foes[n] || []).every(m => !plan[m] || !near(plan[m], v)));
+      if (i < 0) { ok = false; break; }
+      plan[n] = seats.splice(i, 1)[0];
+    }
+    if (ok && pairs.every(p => !near(plan[p[0]], plan[p[1]]))) return plan;
+  }
+  return null;
+}
+function renderRoomRules(names){
+  frontDraft = frontDraft.filter(n => names.indexOf(n) >= 0);
+  $('roomRules').classList.toggle('hide', !names.length);
+  $('roomNeedNames').classList.toggle('hide', !!names.length);
+  const fp = $('frontPicks'); fp.innerHTML = '';
+  names.forEach(n => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    b.setAttribute('aria-pressed', frontDraft.indexOf(n) >= 0 ? 'true' : 'false');
+    b.onclick = () => { const i = frontDraft.indexOf(n); if (i < 0) frontDraft.push(n); else frontDraft.splice(i, 1); b.setAttribute('aria-pressed', i < 0 ? 'true' : 'false'); setupErr(''); };
+    fp.appendChild(b);
+  });
+  const pr = $('pairRows'); pr.innerHTML = '';
+  pairDraft.forEach((p, idx) => {
+    const row = document.createElement('div'); row.className = 'pair-row';
+    const sel = (k) => {
+      const s = document.createElement('select'); s.setAttribute('aria-label', (k + 1) + '人目の名前');
+      s.appendChild(new Option('名前を選ぶ', '')); names.forEach(n => s.appendChild(new Option(n, n, false, n === p[k])));
+      if (names.indexOf(p[k]) < 0) p[k] = '';
+      s.onchange = () => { p[k] = s.value; setupErr(''); }; return s;
+    };
+    const mid = document.createElement('span'); mid.textContent = 'と';
+    const del = document.createElement('button'); del.type = 'button'; del.textContent = '×'; del.setAttribute('aria-label', 'この組を消す');
+    del.onclick = () => { pairDraft.splice(idx, 1); renderRoomRules(names); };
+    row.append(sel(0), mid, sel(1), del); pr.appendChild(row);
+  });
+}
+$('btnPairAdd').onclick = () => { pairDraft.push(['', '']); renderRoomRules(draftSize().names); };
 /* 席の形。テーブル1つ（席の数と列）か、テーブルがいくつか（テーブルごとの人数） */
 let shape = 'one';
 let tblDraft = [{ k: 4, head: false }, { k: 4, head: false }];
@@ -705,6 +904,7 @@ function setShape(v){
   document.querySelectorAll('.shape button').forEach(b => b.setAttribute('aria-pressed', b.dataset.shape === v ? 'true' : 'false'));
   $('oneWrap').classList.toggle('hide', v !== 'one');
   $('multiWrap').classList.toggle('hide', v !== 'multi');
+  $('roomWrap').classList.toggle('hide', v !== 'room');
   renderTbl(); renderFix(); if (!st || editing) preview();
 }
 document.querySelectorAll('.shape button').forEach(b => { b.onclick = () => setShape(b.dataset.shape); });
@@ -735,6 +935,9 @@ function renderTbl(){
   });
   $('btnTblAdd').disabled = tblDraft.length >= 20;
 }
+$('rcols').addEventListener('input', () => { roomOff = []; renderFix(); preview(); });
+$('rcols').addEventListener('change', () => { $('rcols').value = rcolsValue(); });
+[['rcMinus', -1], ['rcPlus', 1]].forEach(([id, d]) => { $(id).onclick = () => { $('rcols').value = Math.max(1, Math.min(10, rcolsValue() + d)); roomOff = []; renderFix(); preview(); }; });
 $('btnTblAdd').onclick = () => { if (tblDraft.length < 20) { tblDraft.push({ k: (tblDraft[tblDraft.length - 1] || {}).k || 4, head: false }); renderTbl(); renderFix(); preview(); } };
 /* 席番号からどのテーブルかを出す（並べた順に番号を続けて付ける） */
 function tableOf(v, tables){
@@ -751,12 +954,14 @@ function draftSize(){
   const names = $('useNames').checked ? parseNames($('names').value) : [];
   const people = Math.max(names.length, pplValue());
   if (shape === 'multi') { const tb = orderTables(tblDraft); return { names: names, people: people, n: tb.reduce((a, t) => a + t.k, 0), tables: tb }; }
+  if (shape === 'room') return { names: names, people: people, n: people, tables: null, room: roomOf(people) };
   const typed = Math.max(2, Math.min(200, parseInt($('num').value, 10) || 0));
   const n = numTouched ? Math.max(people, typed) : people;
   return { names: names, people: people, n: n, tables: null };
 }
 function renderFix(){
   const { names, n } = draftSize();
+  renderRoomRules(names);
   const box = $('fixRows'); box.innerHTML = '';
   fixDraft.forEach((f, idx) => {
     const row = document.createElement('div'); row.className = 'fix-row';
@@ -793,7 +998,7 @@ $('btnFixAdd').onclick = () => {
 /* 始める前は、入れた席の数と並びで座席表を見せる */
 function setupErr(m){ $('setupMsg').textContent = m || ''; if (m) $('setupMsg').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
 function preview(){
-  const { names, n, people } = draftSize();
+  const { names, n, people, room } = draftSize();
   // 人数に合わせて欄の数を見せる（自分で変えた欄はそのまま）
   const useN = $('useNames').checked && names.length > 0;
   if (useN && names.length > pplValue()) $('ppl').value = names.length;
@@ -810,7 +1015,7 @@ function preview(){
     + (dupN ? '（同じ名前が重なっていたので' + dupN + '人ぶん減らしました。別の人なら「たなか2」のように変えてください）' : '')
     ;
   $('setupMsg').textContent = f.err || '';
-  drawSeats(n, cols, f.list || [], draftSize().tables);
+  drawSeats(n, room ? rcolsValue() : cols, f.list || [], draftSize().tables, room);
   $('count').textContent = '（' + n + '席・始める前）';
 }
 ['num', 'cols', 'ppl'].forEach(id => $(id).addEventListener('input', () => { if (id === 'num') numTouched = true; if (id === 'cols') colsTouched = true; if (!st || editing) { renderFix(); preview(); } }));
@@ -828,7 +1033,7 @@ $('btnDraw').onclick = drawOne;
 /* ボタン1つで、まだの人全員に席を割り当てる */
 $('btnAll').onclick = () => {
   if (!st || shown || !remaining()) return;
-  if (st.names.length) { leftNames().forEach(n => { st.done.push({ w: n, v: st.pool.pop() }); }); while (anonLeft() > 0 && st.pool.length) st.done.push({ w: '名前なし' + (st.done.filter(r => r.anon).length + 1), v: st.pool.pop(), anon: true }); }
+  if (st.names.length) { leftNames().forEach(n => { st.done.push({ w: n, v: takeSeat(n) }); }); while (anonLeft() > 0 && st.pool.length) st.done.push({ w: '名前なし' + (st.done.filter(r => r.anon).length + 1), v: takeSeat('__anon'), anon: true }); }
   else while (remaining()) st.done.push({ w: (st.done.length + 1) + '人目', v: st.pool.pop() });
   pick = ''; store(KEY, st);
   render('全員の席が決まりました。下の座席表を見てください。');
@@ -837,7 +1042,9 @@ $('btnAll').onclick = () => {
 /* 設定の欄を、いま引いている席の形に戻す（読み込んだとき・形を変えるのをやめたとき） */
 function draftFromSt(){
   fixDraft = st.fixed.map(f => ({ w: f.w, v: f.v }));
-  if (st.tables) { tblDraft = st.tables.map(t => ({ k: t.k, head: t.head })); shape = 'multi'; } else shape = 'one';
+  if (st.tables) { tblDraft = st.tables.map(t => ({ k: t.k, head: t.head })); shape = 'multi'; }
+  else if (st.room) { shape = 'room'; $('rcols').value = st.cols; roomOff = st.room.off.slice(); frontDraft = (st.front || []).slice(); pairDraft = (st.pairs || []).map(p => p.slice()); }
+  else shape = 'one';
   $('useNames').checked = !!st.names.length; $('nameWrap').classList.toggle('hide', !st.names.length);
   $('names').value = st.names.join('\n');
   $('ppl').value = peopleOf(st); $('num').value = total() || 8; $('cols').value = st.cols;
@@ -845,11 +1052,16 @@ function draftFromSt(){
   $('seatOpt').classList.toggle('hide', !numTouched);
   setShape(shape);
 }
-function build(n, cols, names, fixed, tables, people){
+function build(n, cols, names, fixed, tables, people, room, front, pairs){
   fixed = fixed || [];
   const used = {}; fixed.forEach(f => { used[f.v] = 1; });
   const pool = []; for (let i = 1; i <= n; i++) if (!used[i]) pool.push(i);
-  return { names: names, people: people || names.length || n, cols: cols, tables: tables || null, fixed: fixed, pool: shuffle(pool), done: fixed.map(f => ({ w: f.w, v: f.v, fixed: true })) };
+  const out = { names: names, people: people || names.length || n, cols: cols, tables: tables || null, fixed: fixed, pool: shuffle(pool), done: fixed.map(f => ({ w: f.w, v: f.v, fixed: true })) };
+  if (room) {
+    out.room = room; out.front = front || []; out.pairs = pairs || [];
+    if (out.front.length || out.pairs.length) { out.plan = makePlan(names, room, cols, fixed, out.front, out.pairs); if (!out.plan) return null; }
+  }
+  return out;
 }
 $('btnStart').onclick = () => {
   let names = [];
@@ -857,14 +1069,24 @@ $('btnStart').onclick = () => {
     names = parseNames($('names').value);
     if (names.length < 1) { setupErr('名前を1人以上入れてください（名前を使わないなら、チェックを外してください）。'); return; }
   }
-  const { n, tables, people } = draftSize();
+  const { n, tables, people, room } = draftSize();
   if (!n || n < 2) { setupErr('席は2つ以上にしてください。'); return; }
   if (people > n) { setupErr(people + '人に対して、席が' + n + '席です。テーブルの席を足してください。'); return; }
-  const cols = Math.max(1, Math.min(10, parseInt($('cols').value, 10) || 4));
+  const cols = room ? rcolsValue() : Math.max(1, Math.min(10, parseInt($('cols').value, 10) || 4));
   const f = readFix(names, n);
   if (f.err) { setupErr(f.err); return; }
   if (names.length && f.list.length >= people) { setupErr('全員の席が先に決まっていて、くじを引く人が残りません。先に決める人を減らしてください。'); return; }
-  st = build(n, cols, names, f.list, tables, people);
+  let front = [], pairs = [];
+  if (room && names.length) {
+    front = frontDraft.slice();
+    const half = pairDraft.find(p => !p[0] !== !p[1]);
+    if (half) { setupErr('隣にしない2人は、2人とも選んでください（' + (half[0] || half[1]) + 'さんの相手がまだです）。'); return; }
+    pairs = pairDraft.filter(p => p[0] && p[1]);
+    if (pairs.some(p => p[0] === p[1])) { setupErr('隣にしない2人に、同じ人が選ばれています。'); return; }
+  }
+  const next = build(n, cols, names, f.list, tables, people, room, front, pairs);
+  if (!next) { setupErr('この条件では並べられませんでした。前の席にする人か、隣にしない2人を減らしてください。'); return; }
+  st = next; flip = false; flipLabel();
   shown = false; editing = false; pick = ''; store(KEY, st); setupErr('');
   const seatNote = n > people ? '（席' + n + '・空席' + (n - people) + '）' : '';
   render(names.length ? people + '人ぶん用意しました' + seatNote + '。来た人から自分の名前を押して引きます。' : people + '人ぶん用意しました' + seatNote + '。1人目からどうぞ。');
@@ -872,9 +1094,34 @@ $('btnStart').onclick = () => {
 };
 $('btnReset').onclick = () => {
   if (!confirm('引いた結果を消して、席を混ぜ直します。よろしいですか。')) return;
-  st = build(total(), st.cols, st.names, st.fixed, st.tables, peopleOf(st));
+  st = build(total(), st.cols, st.names, st.fixed, st.tables, peopleOf(st), st.room, st.front, st.pairs) || st;
   shown = false; pick = ''; store(KEY, st); render('混ぜ直しました。');
 };
+
+/* 向きの切り替え・印刷・Excel用の保存 */
+function flipLabel(){ $('btnFlip').textContent = flip ? '生徒から見た向きに戻す' : '先生から見た向きにする'; $('btnFlip').setAttribute('aria-pressed', flip ? 'true' : 'false'); }
+$('btnFlip').onclick = () => { flip = !flip; flipLabel(); render($('msg').textContent); };
+$('btnPrint').onclick = () => window.print();
+$('btnCsv').onclick = () => {
+  // 名前が = などで始まっても、Excel が式として動かさないようにする
+  const q = (x) => { x = String(x); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
+  const byV = {}; st.done.forEach(r => { byV[r.v] = r.w; });
+  const n = st.room ? st.room.n : total(), lines = [];
+  if (st.room) {
+    // 座席表の形のまま（黒板が上）
+    const pos = roomPos(st.room, st.cols), g = [];
+    for (let i = 0; i < st.room.rows; i++) g.push(new Array(st.cols).fill(''));
+    for (let v = 1; v <= n; v++) g[pos[v][0]][pos[v][1]] = v + '番' + (byV[v] ? ' ' + byV[v] : '');
+    lines.push([q('黒板')].join(',')); g.forEach(r => lines.push(r.map(q).join(','))); lines.push('');
+  }
+  lines.push(['席', st.tables ? 'テーブル' : null, '名前'].filter(Boolean).map(q).join(','));
+  for (let v = 1; v <= n; v++) lines.push([v + '番', st.tables ? tableOf(v, st.tables) : null, byV[v] || ''].filter(x => x !== null).map(q).join(','));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv' }));
+  a.download = '座席表.csv'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$('goRoom').onclick = () => { if (!st || editing) { if (!st && $('ppl').value === '8') $('ppl').value = 30; setShape('room'); } };
 
 st = restore(KEY);
 if (st && Array.isArray(st.pool) && Array.isArray(st.done)) {
@@ -884,6 +1131,7 @@ if (st && Array.isArray(st.pool) && Array.isArray(st.done)) {
   draftFromSt();
   render(remaining() ? (st.names.length ? '前回の続きです。まだの人は自分の名前を押してください。' : '前回の続きです。' + whoNext() + 'からどうぞ。') : '前回のぶんは全員引き終わっています。');
 } else { st = null; render(); }
+if (!st && location.hash === '#kyoshitsu') { $('ppl').value = 30; shape = 'room'; }
 setShape(shape);
 let rsT = 0;
 window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if (!st || editing) preview(); else render(); }, 150); });
