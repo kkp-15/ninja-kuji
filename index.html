@@ -755,7 +755,7 @@ function drawOne(){
   $('kslipEl').classList.toggle('last', last);
   if (REDUCE) { open(); if (last) finish(); return; }
   busy = true; renderPick(); paintRes();
-  $('btnDraw').disabled = true; $('kundo').classList.add('hide');
+  $('btnDraw').disabled = $('btnReset').disabled = true; $('kundo').classList.add('hide');   // 引いている間は「最初から」も止める
   $('kstage').classList.add('busy');
   $('who').textContent = st.done[st.done.length - 1].w + '　引いています…';
   const box = $('kbox'); box.classList.add('shake');
@@ -903,6 +903,7 @@ $('btnDraw').onclick = () => {
   drawOne();
 };
 $('btnStart').onclick = () => {
+  if (busy) return;
   const nums = usable();
   if (nums.length < 2) { st = null; render('使える数字が2個以上になるようにしてください。'); return; }
   let names = [];
@@ -922,6 +923,7 @@ $('btnStart').onclick = () => {
   document.querySelector('.draw').scrollIntoView({ block: 'center' });
 };
 $('btnReset').onclick = () => {
+  if (busy) return;
   if (!confirm('引いた結果を消して、混ぜ直します。よろしいですか。')) return;
   const nums = st.done.map(r => r.v).concat(st.pool);
   st = { names: st.names, pool: shuffle(nums), done: [] };

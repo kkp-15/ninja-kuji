@@ -559,7 +559,9 @@ function haltAudio(){
 /* ===== 画面 ===== */
 const KEY = 'ninja-kuji-ongaku-v1';
 const month = new Date().getMonth() + 1;
-const cfg = { song: (month === 11 || month === 12) ? 'jingle' : 'akarui', len: 'normal', dir: 'r', vol: '1', pon: true };
+const xmas = month === 11 || (month === 12 && new Date().getDate() <= 25);   // 12/26からは季節を問わない曲を先に
+if (!xmas) { const sg = document.getElementById('segSong'); sg.insertBefore(sg.querySelector('[data-v="akarui"]'), sg.firstElementChild); }
+const cfg = { song: xmas ? 'jingle' : 'akarui', len: 'normal', dir: 'r', vol: '1', pon: true };
 try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
   if (sv && typeof sv === 'object') { if (SONGS[sv.song]) cfg.song = sv.song; if (RANGES[sv.len]) cfg.len = sv.len;
     if (['r','l','alt'].includes(sv.dir)) cfg.dir = sv.dir; if (VOL[sv.vol]) cfg.vol = String(sv.vol); if (typeof sv.pon === 'boolean') cfg.pon = sv.pon; } } catch (e) {}
